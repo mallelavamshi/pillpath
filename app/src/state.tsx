@@ -19,6 +19,7 @@ type State = {
   doctors: DoctorRow[];
   talk: TalkRow[];
   stats: Stats | null;
+  rest: number;
   refresh: () => Promise<void>;
 };
 
@@ -33,6 +34,8 @@ export function GraphProvider({ children }: { children: ReactNode }) {
   const [doctors, setDoctors] = useState<DoctorRow[]>([]);
   const [talk, setTalk] = useState<TalkRow[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
+  /** Percent of the background interaction load done; 100 once the whole graph is in. */
+  const [rest, setRest] = useState(0);
 
   const refresh = useCallback(async () => {
     const [f, m, d, t] = await Promise.all([
@@ -47,23 +50,35 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     setTalk(t);
   }, []);
 
+  const count = useCallback(async () => {
+    const [n] = await query<{ c: number }>('MATCH (n) RETURN count(n) AS c');
+    const [r] = await query<{ c: number }>('MATCH ()-[r]->() RETURN count(r) AS c');
+    setStats({ nodes: n.c, rels: r.c });
+  }, []);
+
   useEffect(() => {
-    const off = onProgress(setProgress);
+    const off = onProgress((p) => {
+      if (p.stage === 'rest') setRest((old) => (p.pct - old >= 10 ? Math.floor(p.pct / 10) * 10 : old));
+      else if (p.stage === 'complete') {
+        setRest(100);
+        void count();
+      } else setProgress(p);
+    });
     initGraph()
       .then(refresh)
       .then(async () => {
         setReady(true);
-        const [n] = await query<{ c: number }>('MATCH (n) RETURN count(n) AS c');
-        const [r] = await query<{ c: number }>('MATCH ()-[r]->() RETURN count(r) AS c');
-        setStats({ nodes: n.c, rels: r.c });
+        await count();
       })
       .catch((e) => setError(e instanceof Error ? e.message : String(e)));
-    return off;
-  }, [refresh]);
+    return () => {
+      off();
+    };
+  }, [refresh, count]);
 
   const value = useMemo(
-    () => ({ progress, ready, error, findings, meds, doctors, talk, stats, refresh }),
-    [progress, ready, error, findings, meds, doctors, talk, stats, refresh],
+    () => ({ progress, ready, error, findings, meds, doctors, talk, stats, rest, refresh }),
+    [progress, ready, error, findings, meds, doctors, talk, stats, rest, refresh],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -5,6 +5,8 @@ const STEPS: Record<Progress['stage'], string> = {
   download: 'Fetching the medicine graph',
   load: 'Connecting 1,971 medicines and 234,981 known interactions',
   ready: 'Ready',
+  rest: 'Ready',
+  complete: 'Ready',
 };
 const COLORS = ['#E0457B', '#2F7BD8', '#1FA37A', '#F2A900', '#6B5BD2'];
 

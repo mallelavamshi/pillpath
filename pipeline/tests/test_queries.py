@@ -116,3 +116,27 @@ def test_medicines_and_doctors(db):
     assert set(meds["NyQuil Cold & Flu"]["ingredients"]) == {"acetaminophen", "dextromethorphan", "doxylamine"}
     docs = run(db, "doctors.cypher")
     assert [d["id"] for d in docs][-1] == "self" and docs[0]["patient"] == "Walter Hughes"
+
+
+def test_foods_and_drinks(db):
+    # A drink resolves to its active constituent, so tequila meets his tramadol through ethanol.
+    tequila = run(db, "can-have.cypher", patient="walter", q="tequila")
+    assert any("ethanol and tramadol" in r["title"] for r in tequila)
+    # An everyday fruit is a known item with nothing recorded against his list: zero rows, not "unknown".
+    assert run(db, "can-have.cypher", patient="walter", q="plum") == []
+    assert [r["kind"] for r in run(db, "search.cypher", q="plum")][:1] == ["food"]
+
+
+def test_food_rules_cite_sources(db):
+    rows = db.execute(
+        "MATCH (:Product {name: 'Kale'})-[:CONTAINS]->(k:Ingredient)-[r:INTERACTS_WITH]-(:Ingredient {name: 'warfarin'}) "
+        "RETURN k.name AS k, r.level AS level, r.source AS source"
+    ).fetchall()
+    assert rows and rows[0]["k"] == "vitamin k" and "Coumadin" in rows[0]["source"]
+    cheese = run(db, "search.cypher", q="cheddar")
+    assert any("tyramine" in r["ingredients"] for r in cheese)
+
+
+def test_brand_names(db):
+    hits = {r["name"]: r for r in run(db, "search.cypher", q="lipitor")}
+    assert hits["Lipitor"]["ingredients"] == ["atorvastatin"]

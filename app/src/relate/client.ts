@@ -50,7 +50,8 @@ export function onProgress(fn: (p: Progress) => void): () => void {
 
 /** Loads the graph once and replays this device's edits; later calls share the same promise. */
 export function initGraph(): Promise<StoreMode> {
-  ready ??= send({ type: 'init', base: new URL('.', location.href).href }).then(async (r) => {
+  const added = loadEdits().flatMap((e) => (e.op === 'add' ? [e.generic ? `ing:${e.generic}` : e.product] : []));
+  ready ??= send({ type: 'init', base: new URL('.', location.href).href, products: added }).then(async (r) => {
     for (const e of loadEdits()) await apply(e).catch(() => undefined);
     return r.mode ?? 'memory';
   });
@@ -91,6 +92,8 @@ export async function addMedicine(id: string, prescriber: string, dose: string):
   const e: Edit = id.startsWith('ing:')
     ? { op: 'add', product: `generic-${id.slice(4).replace(/ /g, '-')}`, generic: id.slice(4), prescriber, dose }
     : { op: 'add', product: id, prescriber, dose };
+  // Its interactions first, in case the background load has not reached them yet.
+  await send({ type: 'ensure', products: [id] });
   await apply(e);
   recordEdit(e);
 }

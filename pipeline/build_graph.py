@@ -50,11 +50,27 @@ def load(db) -> None:
 
     cyp = curated.rows("cyp.csv")
     effects = curated.rows("effects.csv")
+    food_rules = curated.rows("food_interactions.csv")
+    food_ings = {r["a"] for r in food_rules}
     products = curated.products()
-    extra = {r["name"] for r in cyp} | {r["ingredient"] for r in effects} | {i for p in products for i in p["ingredients"]}
+    # Foods and RxNorm brands fill in around the hand-checked catalog; the catalog wins on a name clash.
+    taken = {p["name"].lower() for p in products}
+    taken_ids = {p["product_id"] for p in products}
+    for p in curated.foods() + curated.brands():
+        p["ingredients"] = [i for i in p["ingredients"] if i in drugs or i in food_ings or p["kind"] != "brand"]
+        if p["name"].lower() in taken or p["product_id"] in taken_ids or (p["kind"] == "brand" and not p["ingredients"]):
+            continue
+        taken.add(p["name"].lower())
+        taken_ids.add(p["product_id"])
+        products.append(p)
+    ids = [p["product_id"] for p in products]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate product ids")
+    extra = ({r["name"] for r in cyp} | {r["ingredient"] for r in effects} | {i for p in products for i in p["ingredients"]}
+             | food_ings | {r["b"] for r in food_rules})
     missing = sorted(extra - drugs.keys())
     # Only non-drug items may live outside DDInter's vocabulary.
-    allowed_outside = {"grapefruit juice"}
+    allowed_outside = {"grapefruit juice"} | food_ings
     unknown = [m for m in missing if m not in allowed_outside]
     if unknown:
         raise ValueError(f"names not in DDInter: {unknown}")
@@ -66,6 +82,12 @@ def load(db) -> None:
         "UNWIND $rows AS r MATCH (a:Ingredient {name: r.a}), (b:Ingredient {name: r.b}) "
         "CREATE (a)-[:INTERACTS_WITH {level: r.level, source: 'DDInter 2.0'}]->(b)",
         [{"a": a, "b": b, "level": l} for (a, b), l in pairs.items()],
+    )
+    # Food rules that DDInter has no vocabulary for, each citing its FDA or NIH source.
+    db.execute(
+        "UNWIND $rows AS r MATCH (a:Ingredient {name: r.a}), (b:Ingredient {name: r.b}) "
+        "CREATE (a)-[:INTERACTS_WITH {level: r.level, source: r.source}]->(b)",
+        {"rows": food_rules},
     )
 
     db.execute("UNWIND $rows AS r CREATE (:Enzyme {name: r.name, plain: r.plain})",
@@ -85,10 +107,12 @@ def load(db) -> None:
         {"rows": effects},
     )
 
-    db.execute(
+    batched(
+        db,
         "UNWIND $rows AS r CREATE (p:Product {id: r.product_id, name: r.name, kind: r.kind, rxcui: r.rxcui}) "
         "WITH p, r UNWIND r.ingredients AS n MATCH (i:Ingredient {name: n}) CREATE (p)-[:CONTAINS]->(i)",
-        {"rows": products},
+        [{k: p[k] for k in ("product_id", "name", "kind", "rxcui", "ingredients")} for p in products],
+        size=2000,
     )
 
     demo = curated.demo()

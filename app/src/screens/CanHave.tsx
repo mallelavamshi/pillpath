@@ -3,13 +3,13 @@ import { NOT_FOUND, NOT_IN_DATA } from '../findings/copy';
 import { Q } from '../findings/queries';
 import { canHave } from '../findings/run';
 import type { Finding } from '../findings/types';
-import { PATIENT, addMedicine } from '../relate/client';
+import { PATIENT, addMedicine, query } from '../relate/client';
 import { useGraph } from '../state';
 import { CypherToggle, Disclaimer, Header } from '../ui/bits';
-import { ProductSearch, type Hit } from '../ui/ProductSearch';
+import { KIND, ProductSearch, type Hit } from '../ui/ProductSearch';
 import { FindingCard, URGENT } from './Today';
 
-const TRY = ['Grapefruit juice', "St. John's wort", 'Advil', 'NyQuil Cold & Flu', 'Melatonin', 'Alcohol (beer, wine, spirits)'];
+const TRY = ['Grapefruit juice', 'Tequila', "St. John's wort", 'Advil', 'Coffee', 'Kale', 'Melatonin', 'Plum'];
 
 type Result = { name: string; hit?: Hit; findings: Finding[] } | { name: string; missing: true };
 
@@ -23,7 +23,8 @@ export default function CanHave() {
     setBusy(true);
     setAdded(null);
     try {
-      setResult({ name, hit, findings: await canHave(PATIENT, name) });
+      const found = hit ?? (await query<Hit>(Q.search, { q: name.toLowerCase() })).find((h) => h.name.toLowerCase() === name.toLowerCase());
+      setResult({ name, hit: found, findings: await canHave(PATIENT, name) });
     } finally {
       setBusy(false);
     }
@@ -67,7 +68,16 @@ export default function CanHave() {
             {'missing' in result ? (
               <Verdict tone="unknown" title={`"${result.name}"`} text={NOT_IN_DATA} />
             ) : result.findings.length === 0 ? (
-              <Verdict tone="clear" title={result.name} text={NOT_FOUND} />
+              <>
+                <Verdict tone="clear" title={result.name} text={NOT_FOUND} />
+                {result.hit && (
+                  <p className="text-[15px] leading-snug text-ink-soft">
+                    {result.hit.ingredients.length
+                      ? `PillPath knows ${result.name} (${KIND[result.hit.kind] ?? result.hit.kind}: ${result.hit.ingredients.join(', ')}). None of that is linked to what he takes in DDInter, the FDA tables or PillPath's food rules.`
+                      : `PillPath knows ${['food', 'drink'].includes(result.hit.kind) ? result.name.toLowerCase() : result.name} as a ${KIND[result.hit.kind] ?? 'product'}. Its sources record no interactions for it with any medicine.`}
+                  </p>
+                )}
+              </>
             ) : (
               <>
                 <Verdict

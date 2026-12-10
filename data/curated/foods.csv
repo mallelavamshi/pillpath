@@ -1,0 +1,221 @@
+name,kind,constituents,source
+Beer,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Wine,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Red wine,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+White wine,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Rosé wine,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Champagne,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Prosecco,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Sake,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Hard cider,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Tequila,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Vodka,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Whiskey,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Bourbon,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Scotch,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Rum,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Gin,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Brandy,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Cognac,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Mezcal,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Liqueur,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Margarita,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Mojito,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Cocktail,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Sangria,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Port wine,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Sherry,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Vermouth,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Soju,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Hard seltzer,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Spiked eggnog,drink,ethanol,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines)"
+Draft beer,drink,ethanol;tyramine,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines); Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Tap beer,drink,ethanol;tyramine,"Alcohol: NIAAA, Harmful Interactions (mixing alcohol with medicines); Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Coffee,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Espresso,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Latte,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Cappuccino,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Iced coffee,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Cold brew,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Black tea,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Green tea,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Chai,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Matcha,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Iced tea,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Oolong tea,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Yerba mate,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Cola,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Diet cola,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Energy drink,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Red Bull,drink,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Dark chocolate,food,caffeine,"Caffeine content: FDA, Spilling the Beans (2024)"
+Grapefruit,food,grapefruit juice,"Furanocoumarins as in grapefruit: FDA, Grapefruit Juice and Some Drugs Don't Mix"
+Pomelo,food,grapefruit juice,"Furanocoumarins as in grapefruit: FDA, Grapefruit Juice and Some Drugs Don't Mix"
+Seville orange,food,grapefruit juice,"Furanocoumarins as in grapefruit: FDA, Grapefruit Juice and Some Drugs Don't Mix"
+Seville orange marmalade,food,grapefruit juice,"Furanocoumarins as in grapefruit: FDA, Grapefruit Juice and Some Drugs Don't Mix"
+Tangelo,food,grapefruit juice,"Furanocoumarins as in grapefruit: FDA, Grapefruit Juice and Some Drugs Don't Mix"
+Black licorice,food,licorice,Glycyrrhizin: FDA consumer update on black licorice
+Licorice candy,food,licorice,Glycyrrhizin: FDA consumer update on black licorice
+Licorice root tea,food,licorice,Glycyrrhizin: FDA consumer update on black licorice
+Salt substitute (potassium chloride),food,potassium chloride,Potassium chloride salt substitutes: FDA/NIH MedlinePlus
+Lo Salt,food,potassium chloride,Potassium chloride salt substitutes: FDA/NIH MedlinePlus
+NoSalt,food,potassium chloride,Potassium chloride salt substitutes: FDA/NIH MedlinePlus
+Tonic water,drink,quinine,Quinine in tonic water: FDA
+Cranberry juice,drink,cranberry,NIH NCCIH: Cranberry
+Ginger tea,drink,ginger,NIH NCCIH: Ginger
+Ginseng tea,drink,ginseng,NIH NCCIH: Ginseng
+Chamomile tea,drink,chamomile,NIH NCCIH: Chamomile
+St. John's wort tea,drink,st. john's wort,NIH NCCIH: St. John's Wort
+Turmeric (spice),food,turmeric,NIH NCCIH: Turmeric
+Golden milk,food,turmeric,NIH NCCIH: Turmeric
+Marijuana,food,dronabinol;cannabidiol,THC (the same molecule as dronabinol) and CBD: FDA labels for Marinol and Epidiolex
+Cannabis edible,food,dronabinol;cannabidiol,THC (the same molecule as dronabinol) and CBD: FDA labels for Marinol and Epidiolex
+CBD oil,food,cannabidiol,FDA label for Epidiolex (cannabidiol)
+CBD gummies,food,cannabidiol,FDA label for Epidiolex (cannabidiol)
+Kale,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Spinach,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Collard greens,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Turnip greens,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Swiss chard,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Mustard greens,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Broccoli,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Brussels sprouts,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Parsley,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Natto,food,vitamin k,"Vitamin K content: NIH Office of Dietary Supplements, Vitamin K fact sheet"
+Aged cheese,food,tyramine;calcium (in food),"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan); Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Cheddar cheese,food,tyramine;calcium (in food),"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan); Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Parmesan,food,tyramine;calcium (in food),"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan); Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Blue cheese,food,tyramine;calcium (in food),"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan); Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Gouda,food,tyramine;calcium (in food),"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan); Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Swiss cheese,food,tyramine;calcium (in food),"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan); Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Salami,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Pepperoni,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Cured meat,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Soy sauce,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Miso,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Sauerkraut,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Kimchi,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Yeast extract (Marmite),food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Fish sauce,food,tyramine,"Tyramine-rich: FDA labels for MAO inhibitors (Nardil, Parnate, Marplan)"
+Milk,drink,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Calcium-fortified orange juice,drink,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Calcium-fortified soy milk,drink,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Yogurt,food,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Cottage cheese,food,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Ice cream,food,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Cheese,food,calcium (in food),"Calcium-rich: FDA labels (ciprofloxacin, tetracycline, levothyroxine) on dairy and calcium"
+Apple,food,,Common food; no interaction recorded in PillPath's sources
+Banana,food,,Common food; no interaction recorded in PillPath's sources
+Orange,food,,Common food; no interaction recorded in PillPath's sources
+Plum,food,,Common food; no interaction recorded in PillPath's sources
+Prune,food,,Common food; no interaction recorded in PillPath's sources
+Pear,food,,Common food; no interaction recorded in PillPath's sources
+Peach,food,,Common food; no interaction recorded in PillPath's sources
+Apricot,food,,Common food; no interaction recorded in PillPath's sources
+Cherry,food,,Common food; no interaction recorded in PillPath's sources
+Grapes,food,,Common food; no interaction recorded in PillPath's sources
+Raisins,food,,Common food; no interaction recorded in PillPath's sources
+Strawberry,food,,Common food; no interaction recorded in PillPath's sources
+Blueberry,food,,Common food; no interaction recorded in PillPath's sources
+Raspberry,food,,Common food; no interaction recorded in PillPath's sources
+Blackberry,food,,Common food; no interaction recorded in PillPath's sources
+Mango,food,,Common food; no interaction recorded in PillPath's sources
+Papaya,food,,Common food; no interaction recorded in PillPath's sources
+Pineapple,food,,Common food; no interaction recorded in PillPath's sources
+Kiwi,food,,Common food; no interaction recorded in PillPath's sources
+Watermelon,food,,Common food; no interaction recorded in PillPath's sources
+Cantaloupe,food,,Common food; no interaction recorded in PillPath's sources
+Honeydew,food,,Common food; no interaction recorded in PillPath's sources
+Lemon,food,,Common food; no interaction recorded in PillPath's sources
+Lime,food,,Common food; no interaction recorded in PillPath's sources
+Tangerine,food,,Common food; no interaction recorded in PillPath's sources
+Clementine,food,,Common food; no interaction recorded in PillPath's sources
+Mandarin,food,,Common food; no interaction recorded in PillPath's sources
+Fig,food,,Common food; no interaction recorded in PillPath's sources
+Dates,food,,Common food; no interaction recorded in PillPath's sources
+Coconut,food,,Common food; no interaction recorded in PillPath's sources
+Lychee,food,,Common food; no interaction recorded in PillPath's sources
+Guava,food,,Common food; no interaction recorded in PillPath's sources
+Persimmon,food,,Common food; no interaction recorded in PillPath's sources
+Nectarine,food,,Common food; no interaction recorded in PillPath's sources
+Pomegranate,food,,Common food; no interaction recorded in PillPath's sources
+Passion,food,,Common food; no interaction recorded in PillPath's sources
+fruit,food,,Common food; no interaction recorded in PillPath's sources
+Dragon,food,,Common food; no interaction recorded in PillPath's sources
+Jackfruit,food,,Common food; no interaction recorded in PillPath's sources
+Avocado,food,,Common food; no interaction recorded in PillPath's sources
+Olives,food,,Common food; no interaction recorded in PillPath's sources
+Cranberries,food,,Common food; no interaction recorded in PillPath's sources
+Tomato,food,,Common food; no interaction recorded in PillPath's sources
+Potato,food,,Common food; no interaction recorded in PillPath's sources
+Sweet,food,,Common food; no interaction recorded in PillPath's sources
+Carrot,food,,Common food; no interaction recorded in PillPath's sources
+Onion,food,,Common food; no interaction recorded in PillPath's sources
+Cucumber,food,,Common food; no interaction recorded in PillPath's sources
+Celery,food,,Common food; no interaction recorded in PillPath's sources
+Lettuce,food,,Common food; no interaction recorded in PillPath's sources
+Cabbage,food,,Common food; no interaction recorded in PillPath's sources
+Bell,food,,Common food; no interaction recorded in PillPath's sources
+pepper,food,,Common food; no interaction recorded in PillPath's sources
+Chili,food,,Common food; no interaction recorded in PillPath's sources
+Eggplant,food,,Common food; no interaction recorded in PillPath's sources
+Zucchini,food,,Common food; no interaction recorded in PillPath's sources
+Squash,food,,Common food; no interaction recorded in PillPath's sources
+Pumpkin,food,,Common food; no interaction recorded in PillPath's sources
+Corn,food,,Common food; no interaction recorded in PillPath's sources
+Peas,food,,Common food; no interaction recorded in PillPath's sources
+Green,food,,Common food; no interaction recorded in PillPath's sources
+beans,food,,Common food; no interaction recorded in PillPath's sources
+Cauliflower,food,,Common food; no interaction recorded in PillPath's sources
+Mushrooms,food,,Common food; no interaction recorded in PillPath's sources
+Beets,food,,Common food; no interaction recorded in PillPath's sources
+Radish,food,,Common food; no interaction recorded in PillPath's sources
+Okra,food,,Common food; no interaction recorded in PillPath's sources
+Asparagus,food,,Common food; no interaction recorded in PillPath's sources
+Artichoke,food,,Common food; no interaction recorded in PillPath's sources
+Leeks,food,,Common food; no interaction recorded in PillPath's sources
+Bok,food,,Common food; no interaction recorded in PillPath's sources
+choy,food,,Common food; no interaction recorded in PillPath's sources
+Lentils,food,,Common food; no interaction recorded in PillPath's sources
+Chickpeas,food,,Common food; no interaction recorded in PillPath's sources
+Black,food,,Common food; no interaction recorded in PillPath's sources
+Kidney,food,,Common food; no interaction recorded in PillPath's sources
+Tofu,food,,Common food; no interaction recorded in PillPath's sources
+Edamame,food,,Common food; no interaction recorded in PillPath's sources
+Rice,food,,Common food; no interaction recorded in PillPath's sources
+Bread,food,,Common food; no interaction recorded in PillPath's sources
+Pasta,food,,Common food; no interaction recorded in PillPath's sources
+Oatmeal,food,,Common food; no interaction recorded in PillPath's sources
+Eggs,food,,Common food; no interaction recorded in PillPath's sources
+Chicken,food,,Common food; no interaction recorded in PillPath's sources
+Beef,food,,Common food; no interaction recorded in PillPath's sources
+Pork,food,,Common food; no interaction recorded in PillPath's sources
+Lamb,food,,Common food; no interaction recorded in PillPath's sources
+Turkey,food,,Common food; no interaction recorded in PillPath's sources
+Fish,food,,Common food; no interaction recorded in PillPath's sources
+Salmon,food,,Common food; no interaction recorded in PillPath's sources
+Tuna,food,,Common food; no interaction recorded in PillPath's sources
+Shrimp,food,,Common food; no interaction recorded in PillPath's sources
+Peanuts,food,,Common food; no interaction recorded in PillPath's sources
+Peanut,food,,Common food; no interaction recorded in PillPath's sources
+butter,food,,Common food; no interaction recorded in PillPath's sources
+Almonds,food,,Common food; no interaction recorded in PillPath's sources
+Walnuts,food,,Common food; no interaction recorded in PillPath's sources
+Cashews,food,,Common food; no interaction recorded in PillPath's sources
+Honey,food,,Common food; no interaction recorded in PillPath's sources
+Sugar,food,,Common food; no interaction recorded in PillPath's sources
+Olive,food,,Common food; no interaction recorded in PillPath's sources
+oil,food,,Common food; no interaction recorded in PillPath's sources
+Water,drink,,Common food; no interaction recorded in PillPath's sources
+Sparkling,food,,Common food; no interaction recorded in PillPath's sources
+juice,food,,Common food; no interaction recorded in PillPath's sources
+Lemonade,drink,,Common food; no interaction recorded in PillPath's sources
+Herbal,food,,Common food; no interaction recorded in PillPath's sources
+tea,food,,Common food; no interaction recorded in PillPath's sources
+Decaf,food,,Common food; no interaction recorded in PillPath's sources
+Popcorn,food,,Common food; no interaction recorded in PillPath's sources
+Pizza,food,,Common food; no interaction recorded in PillPath's sources
+Ice,food,,Common food; no interaction recorded in PillPath's sources
+cream,food,,Common food; no interaction recorded in PillPath's sources
+(non-dairy),food,,Common food; no interaction recorded in PillPath's sources
+Cereal,food,,Common food; no interaction recorded in PillPath's sources

@@ -1,0 +1,16 @@
+a,b,level,source
+tyramine,phenelzine,Major,FDA label: Nardil (phenelzine) - avoid tyramine-rich foods; hypertensive crisis
+tyramine,tranylcypromine,Major,FDA label: Parnate (tranylcypromine) - avoid tyramine-rich foods; hypertensive crisis
+tyramine,isocarboxazid,Major,FDA label: Marplan (isocarboxazid) - avoid tyramine-rich foods; hypertensive crisis
+tyramine,procarbazine,Major,FDA label: Matulane (procarbazine) - MAO inhibition; avoid tyramine-rich foods
+tyramine,selegiline,Moderate,FDA label: Emsam (selegiline) - dietary tyramine restriction at higher doses
+tyramine,rasagiline,Moderate,FDA label: Azilect (rasagiline) - very high tyramine intake can raise blood pressure
+tyramine,linezolid,Moderate,FDA label: Zyvox (linezolid) - avoid large amounts of tyramine-rich foods
+vitamin k,warfarin,Moderate,FDA label: Coumadin (warfarin) and NIH ODS - keep vitamin K intake steady; big changes alter INR
+vitamin k,acenocoumarol,Moderate,NIH ODS Vitamin K fact sheet - vitamin K antagonists; keep intake steady
+calcium (in food),ciprofloxacin,Moderate,FDA label: Cipro - do not take with dairy or calcium-fortified juice alone; absorption drops
+calcium (in food),levofloxacin,Minor,FDA label: Levaquin - separate from calcium-containing products
+calcium (in food),tetracycline,Moderate,FDA label: tetracycline - dairy and calcium reduce absorption
+calcium (in food),doxycycline,Minor,FDA label: doxycycline - calcium can reduce absorption
+calcium (in food),minocycline,Minor,FDA label: minocycline - calcium can reduce absorption
+calcium (in food),levothyroxine,Moderate,FDA label: Synthroid - calcium-fortified foods reduce absorption; separate by 4 hours

@@ -4,11 +4,16 @@ import { query } from '../relate/client';
 
 export type Hit = { id: string; name: string; kind: string; ingredients: string[] };
 
-const KIND: Record<string, string> = { rx: 'prescription', otc: 'store-bought', food: 'food or drink', herb: 'herbal', generic: 'generic name' };
+export const KIND: Record<string, string> = { rx: 'prescription', otc: 'store-bought', brand: 'brand-name medicine', food: 'food', drink: 'drink', herb: 'herbal', generic: 'generic medicine' };
 
-/** Ranks catalog products and generic names: names that start with the text first, products before generics. */
+/** Ranks matches: exact name, then names that start with the text, then the rest; within each, the hand-checked
+ * catalog and foods before RxNorm brand names before generic ingredient names, shorter names first. */
 export function rankHits(hits: Hit[], q: string): Hit[] {
-  const score = (h: Hit) => (h.name.toLowerCase().startsWith(q) ? 0 : 2) + (h.kind === 'generic' ? 1 : 0);
+  const tier = (h: Hit) => (h.kind === 'generic' ? 2 : h.kind === 'brand' ? 1 : 0);
+  const score = (h: Hit) => {
+    const n = h.name.toLowerCase();
+    return (n === q ? 0 : n.startsWith(q) ? 10 : 20) + tier(h);
+  };
   return [...hits].sort((a, b) => score(a) - score(b) || a.name.length - b.name.length).slice(0, 8);
 }
 
