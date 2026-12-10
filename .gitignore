@@ -1,0 +1,9 @@
+.superpowers/
+data/raw/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+spike/node_modules/
