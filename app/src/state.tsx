@@ -51,8 +51,8 @@ export function GraphProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const count = useCallback(async () => {
-    const [n] = await query<{ c: number }>('MATCH (n) RETURN count(n) AS c');
-    const [r] = await query<{ c: number }>('MATCH ()-[r]->() RETURN count(r) AS c');
+    const [n] = await query<{ c: number }>('// PillPath: graph size (nodes)\nMATCH (n) RETURN count(n) AS c', undefined, { quiet: true });
+    const [r] = await query<{ c: number }>('// PillPath: graph size (relationships)\nMATCH ()-[r]->() RETURN count(r) AS c', undefined, { quiet: true });
     setStats({ nodes: n.c, rels: r.c });
   }, []);
 
@@ -68,7 +68,6 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       .then(refresh)
       .then(async () => {
         setReady(true);
-        await count();
       })
       .catch((e) => setError(e instanceof Error ? e.message : String(e)));
     return () => {

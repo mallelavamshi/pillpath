@@ -87,13 +87,13 @@ export default function Medicines() {
       <div className="space-y-5 px-4">
         {byDoctor.map(({ d, items }) => (
           <section key={d.id} aria-label={d.name}>
-            <h2 className="flex items-center gap-2 font-bold">
-              <span className="h-3 w-10 rounded-full" style={{ background: lineColor(d.id) }} />
+            <h2 className="flex items-center gap-2 px-1 text-[15px] font-bold text-ink-soft">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: lineColor(d.id) }} />
               {doctorLabel(d.name, d.specialty)}
             </h2>
-            <ul className="mt-2 space-y-2">
+            <ul className="mt-2 divide-y divide-ink/[.07] overflow-hidden rounded-[22px] bg-white shadow-lift" style={{ boxShadow: `inset 5px 0 0 ${lineColor(d.id)}, 0 0 0 1px rgba(27,36,51,.06), 0 12px 32px -18px rgba(27,36,51,.28)` }}>
               {items.map((m) => (
-                <MedRow key={m.id} m={m} color={lineColor(d.id)} busy={busy} onRemove={() => change(() => removeMedicine(m.id), () => `Removed ${m.name}.`)} />
+                <MedRow key={m.id} m={m} busy={busy} onRemove={() => change(() => removeMedicine(m.id), () => `Removed ${m.name}.`)} />
               ))}
             </ul>
           </section>
@@ -110,16 +110,26 @@ export default function Medicines() {
   );
 }
 
-function MedRow({ m, color, busy, onRemove }: { m: Med; color: string; busy: boolean; onRemove: () => void }) {
+function MedRow({ m, busy, onRemove }: { m: Med; busy: boolean; onRemove: () => void }) {
   return (
-    <li className="flex items-start gap-3 rounded-2xl bg-white p-3 shadow-lift" style={{ borderLeft: `6px solid ${color}` }}>
-      <div className="flex-1">
+    <li className="flex items-center gap-3 py-3 pl-5 pr-3">
+      <div className="min-w-0 flex-1">
         <p className="font-bold leading-tight">{m.name}</p>
-        <p className="text-[14px] text-ink-soft">{m.ingredients.join(', ')}</p>
-        {m.dose && <p className="text-[14px]">{m.dose}</p>}
+        <p className="truncate text-[14px] text-ink-soft">
+          {m.ingredients.join(', ')}
+          {m.dose ? `. ${m.dose}` : ''}
+        </p>
       </div>
-      <button type="button" disabled={busy} onClick={onRemove} className="rounded-full px-2 py-1 text-[14px] text-ink-soft underline" aria-label={`Remove ${m.name}`}>
-        Remove
+      <button
+        type="button"
+        disabled={busy}
+        onClick={onRemove}
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ground text-[18px] text-ink-soft transition-colors hover:bg-sticker-gray"
+        aria-label={`Remove ${m.name}`}
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden>
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
       </button>
     </li>
   );

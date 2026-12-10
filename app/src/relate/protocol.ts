@@ -4,7 +4,7 @@ export type Params = Record<string, unknown>;
 export type Request =
   | { id: number; type: 'init'; base: string; products?: string[] }
   | { id: number; type: 'query'; cypher: string; params?: Params }
-  | { id: number; type: 'ensure'; products: string[] }
+  | { id: number; type: 'ensure'; products?: string[]; names?: string[] }
   | { id: number; type: 'reset' };
 /** 'rest' runs after 'ready': the interactions that touch none of the patient's ingredients, streamed in between queries. */
 export type Progress = { stage: 'engine' | 'download' | 'load' | 'ready' | 'rest' | 'complete'; pct: number; mode?: StoreMode };

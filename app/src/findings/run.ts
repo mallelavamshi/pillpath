@@ -1,4 +1,4 @@
-import { query } from '../relate/client';
+import { ensureItems, query } from '../relate/client';
 import { mapRow } from './mapRow';
 import { FINDING_QUERIES, Q } from './queries';
 import { rankFindings } from './rank';
@@ -12,6 +12,7 @@ export async function getFindings(patient: string): Promise<Finding[]> {
 }
 
 export async function canHave(patient: string, name: string): Promise<Finding[]> {
+  await ensureItems([name]);
   const rows = await query<FindingRow>(Q.canHave, { patient, q: name.toLowerCase() });
   return rankFindings(rows.map((r) => mapRow(r, Q.canHave)));
 }

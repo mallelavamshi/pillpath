@@ -14,9 +14,10 @@ const COLORS = ['#E0457B', '#2F7BD8', '#1FA37A', '#F2A900', '#6B5BD2'];
 export function Loader({ progress, error }: { progress: Progress | null; error: string | null }) {
   const pct = progress?.stage === 'load' ? progress.pct : progress?.stage === 'ready' ? 100 : 0;
   return (
-    <div className="flex h-full min-h-[100dvh] flex-col bg-ink px-6 pb-14 text-white sm:min-h-0">
-      <img src="./icon-192.png" alt="" className="mt-16 h-20 w-20 rounded-[22px]" />
-      <div className="mt-auto">
+    <div className="flex min-h-[100dvh] flex-col bg-ink px-6 pb-14 text-white lg:items-center lg:justify-center lg:pb-0">
+      <div className="flex w-full max-w-[520px] flex-1 flex-col lg:flex-none">
+      <img src="./icon-192.png" alt="" className="mt-16 h-20 w-20 rounded-[22px] lg:mt-0" />
+      <div className="mt-auto lg:mt-12">
         <h1 className="text-[34px] font-bold leading-[1.1]">PillPath</h1>
         <p className="mt-2 max-w-[22ch] text-[19px] leading-snug text-white/80">Every medicine, every doctor, one picture.</p>
         <div className="mt-10" role="status" aria-live="polite">
@@ -30,6 +31,7 @@ export function Loader({ progress, error }: { progress: Progress | null; error: 
           </div>
           <p className="mt-3 text-[13px] text-white/60">Runs on this device. Nothing about him is sent anywhere.</p>
         </div>
+      </div>
       </div>
     </div>
   );

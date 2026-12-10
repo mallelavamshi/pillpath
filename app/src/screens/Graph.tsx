@@ -4,6 +4,7 @@ import { PATIENT, query } from '../relate/client';
 import { useGraph } from '../state';
 import { CypherToggle, Disclaimer, Header } from '../ui/bits';
 import { lineColor } from '../ui/colors';
+import { EngineStatus } from '../ui/Sidebar';
 
 type NRow = { doctor: string; doctorName: string; specialty: string; product: string; productName: string; ingredient: string };
 type IRow = { a: string; b: string; level: string };
@@ -58,7 +59,7 @@ function arcPath(r: number, from: number, to: number) {
 }
 
 export default function Graph() {
-  const { meds, stats, doctors } = useGraph();
+  const { meds, doctors } = useGraph();
   const [rows, setRows] = useState<NRow[]>([]);
   const [chords, setChords] = useState<IRow[]>([]);
   const [focus, setFocus] = useState<string | null>(null);
@@ -161,11 +162,9 @@ export default function Graph() {
       <div className="space-y-3 px-4 pt-4">
         <CypherToggle cypher={Q.interactions} params={{ patient: PATIENT }} label="Show the Cypher for the chords" />
         <Console />
-        {stats && (
-          <p className="text-[13px] text-ink-soft">
-            The whole graph in this tab: {stats.nodes.toLocaleString()} nodes and {stats.rels.toLocaleString()} relationships, in Relate running as WebAssembly.
-          </p>
-        )}
+        <div className="text-[13px] text-ink-soft">
+          <EngineStatus />
+        </div>
       </div>
       <Disclaimer />
     </div>

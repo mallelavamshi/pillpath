@@ -46,24 +46,24 @@ export function CypherToggle({ cypher, params, label = 'Show the Cypher' }: { cy
 
 export function Header({ title, back, children }: { title: string; back?: () => void; children?: ReactNode }) {
   return (
-    <header className="no-print sticky top-0 z-20 flex items-center gap-2 bg-ground/95 px-4 pb-2 pt-[calc(env(safe-area-inset-top)+12px)] backdrop-blur">
+    <header className="no-print sticky top-0 z-20 flex items-center gap-3 bg-ground/80 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+14px)] backdrop-blur-xl lg:pt-6">
       {back && (
-        <button type="button" onClick={back} className="-ml-1 rounded-full px-2 py-1 text-3xl leading-none" aria-label="Back">
-          â€¹
+        <button type="button" onClick={back} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-[26px] leading-none shadow-lift" aria-label="Back">
+          <span className="-mt-[3px]">‹</span>
         </button>
       )}
-      <h1 className="flex-1 text-[22px] font-bold leading-tight">{title}</h1>
+      <h1 className="flex-1 text-[28px] font-bold leading-[1.1] tracking-[-0.015em] lg:text-[34px]">{title}</h1>
       {children}
     </header>
   );
 }
 
-export function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+export function Section({ title, note, grid, children }: { title: string; note?: string; grid?: boolean; children: ReactNode }) {
   return (
-    <section className="px-4 pt-6">
-      <h2 className="text-[19px] font-bold leading-tight">{title}</h2>
-      {note && <p className="mt-0.5 text-[14px] text-ink-soft">{note}</p>}
-      <div className="mt-3 space-y-3">{children}</div>
+    <section className="px-4 pt-8">
+      <h2 className="text-[21px] font-bold leading-tight tracking-[-0.01em]">{title}</h2>
+      {note && <p className="mt-1 text-[15px] text-ink-soft">{note}</p>}
+      <div className={grid ? 'mt-4 grid gap-3 lg:grid-cols-2 lg:gap-4' : 'mt-4 space-y-3'}>{children}</div>
     </section>
   );
 }

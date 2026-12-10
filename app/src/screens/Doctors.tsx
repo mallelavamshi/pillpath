@@ -15,13 +15,13 @@ export function Doctors() {
     <div>
       <Header title="Doctors" />
       <p className="px-4 text-[15px] leading-snug text-ink-soft">Open a doctor to get a one-page visit sheet: his whole list, and only the problems that involve their prescriptions.</p>
-      <ul className="mt-4 space-y-3 px-4">
+      <ul className="mx-4 mt-4 divide-y divide-ink/[.07] overflow-hidden rounded-[22px] bg-white shadow-lift">
         {doctors.map((d) => {
           const mine = findings.filter((f) => involves(f, d.id));
           const urgent = mine.filter((f) => URGENT.has(f.severity)).length;
           return (
             <li key={d.id}>
-              <Link to={`/doctor/${d.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-lift">
+              <Link to={`/doctor/${d.id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-ground/60">
                 <span className="h-10 w-2 rounded-full" style={{ background: lineColor(d.id) }} aria-hidden />
                 <span className="flex-1">
                   <span className="block font-bold">{d.specialty === 'Self' ? 'Store shelf' : d.name}</span>
@@ -30,6 +30,9 @@ export function Doctors() {
                 <span className="text-right text-[14px]">
                   <span className="block font-bold">{urgent} serious</span>
                   <span className="block text-ink-soft">{mine.length} in all</span>
+                </span>
+                <span className="text-[22px] leading-none text-ink-faint" aria-hidden>
+                  ›
                 </span>
               </Link>
             </li>

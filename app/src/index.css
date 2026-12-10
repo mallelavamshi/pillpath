@@ -4,6 +4,9 @@
 
 html, body, #root { height: 100%; }
 body { @apply bg-ground text-ink font-sans antialiased; font-size: 17px; }
+.no-scrollbar, html.in-phone, html.in-phone * { scrollbar-width: none; }
+html.in-phone ::-webkit-scrollbar { display: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 :focus-visible { outline: 3px solid #2F7BD8; outline-offset: 2px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print {

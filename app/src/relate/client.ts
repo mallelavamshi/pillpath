@@ -16,7 +16,12 @@ function ensureWorker(): Worker {
   worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
   worker.onmessage = (e: MessageEvent<Response>) => {
     const r = e.data;
-    if ('progress' in r) return listeners.forEach((l) => l(r.progress));
+    if ('progress' in r) {
+      // Load timings, for checking start-up speed in the browser console: window.__pillpathLoad.
+      const w = window as unknown as { __pillpathLoad?: { stage: string; pct: number; ms: number }[] };
+      (w.__pillpathLoad ??= []).push({ stage: r.progress.stage, pct: r.progress.pct, ms: Math.round(performance.now()) });
+      return listeners.forEach((l) => l(r.progress));
+    }
     const p = pending.get(r.id);
     if (!p) return;
     pending.delete(r.id);
@@ -50,9 +55,12 @@ export function onProgress(fn: (p: Progress) => void): () => void {
 
 /** Loads the graph once and replays this device's edits; later calls share the same promise. */
 export function initGraph(): Promise<StoreMode> {
+  const mark = (stage: string) =>
+    ((window as unknown as { __pillpathLoad?: { stage: string; pct: number; ms: number }[] }).__pillpathLoad ??= []).push({ stage, pct: 0, ms: Math.round(performance.now()) });
   const added = loadEdits().flatMap((e) => (e.op === 'add' ? [e.generic ? `ing:${e.generic}` : e.product] : []));
   ready ??= send({ type: 'init', base: new URL('.', location.href).href, products: added }).then(async (r) => {
     for (const e of loadEdits()) await apply(e).catch(() => undefined);
+    mark('edits replayed');
     return r.mode ?? 'memory';
   });
   return ready;
@@ -73,16 +81,23 @@ export function lastRun(cypher: string): LogEntry | undefined {
 }
 const labelOf = (cypher: string) => {
   const first = cypher.trim().split('\n')[0];
-  return first.startsWith('//') ? first.replace(/^\/\/\s*(PillPath:\s*)?/, '').split(/[.:(]/)[0].trim() : first.slice(0, 48);
+  if (!first.startsWith('//')) return first.slice(0, 48);
+  const text = first.replace(/^\/\/\s*(PillPath:\s*)?/, '');
+  const quoted = text.match(/^"([^"]+)"/);
+  return (quoted ? quoted[1] : text.split(/[.:(]/)[0]).trim().slice(0, 48);
 };
 
-export async function query<T = Record<string, unknown>>(cypher: string, params?: Params): Promise<T[]> {
+/** Runs Cypher on the in-tab graph. `quiet` keeps housekeeping (graph size) out of the visible query log. */
+export async function query<T = Record<string, unknown>>(cypher: string, params?: Params, opts?: { quiet?: boolean }): Promise<T[]> {
   await initGraph();
   const t = performance.now();
   const rows = ((await send({ type: 'query', cypher, params })).rows ?? []) as T[];
+  if (opts?.quiet) return rows;
   log.push({ seq: ++seq, label: labelOf(cypher), cypher, params, ms: Math.round(performance.now() - t), rows: rows.length, at: Date.now() });
   if (log.length > 60) log.shift();
   logListeners.forEach((l) => l([...log]));
+  // Inside the desktop phone frame (shell/PhoneFrame.tsx), the guide beside the phone shows these too.
+  if (window.parent !== window) window.parent.postMessage({ type: 'pillpath-log', log: log.slice(-8) }, location.origin);
   return rows;
 }
 
@@ -96,6 +111,12 @@ export async function addMedicine(id: string, prescriber: string, dose: string):
   await send({ type: 'ensure', products: [id] });
   await apply(e);
   recordEdit(e);
+}
+
+/** Loads every interaction of the named items (product or generic names) if the background load has not yet. */
+export async function ensureItems(names: string[]): Promise<void> {
+  await initGraph();
+  await send({ type: 'ensure', names });
 }
 
 export async function removeMedicine(product: string): Promise<void> {

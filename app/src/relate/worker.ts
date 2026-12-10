@@ -5,10 +5,11 @@
 // background, which stalls queries for seconds. The caregiver's own edits are kept on the device by the page
 // (see edits.ts) and replayed after load.
 //
-// Load order, so the app is usable in about a second: every node, every small relationship group, and the
-// INTERACTS_WITH edges that touch an ingredient the patient takes. Every PillPath finding is anchored on the
-// patient's own ingredients, so those are all a finding can traverse. The other ~230k interactions follow in small
-// chunks between queries; 'ensure' pulls in a newly added medicine's interactions first.
+// Load order, so the app is usable in about a second (inserts are slow while the browser is still optimizing the
+// WebAssembly): every node except RxNorm brand products, the small relationship groups, and the INTERACTS_WITH
+// edges between two of the patient's own ingredients, which is all Today's findings traverse. 'ensure' pulls in an
+// item's interactions on demand, before a "Can he have this?" check or an added medicine. In the background, between
+// queries: the brand products, then the other ~235k interactions.
 import init, { RelateDb } from '@relate/relate-wasm';
 import type { Params, Progress, Request, Response } from './protocol';
 
@@ -20,7 +21,9 @@ type Graph = {
 };
 
 const INTERACTS = 'Ingredient|INTERACTS_WITH|Ingredient';
-const CHUNK = 3000;
+const CHUNK = 2000;
+/** The background stream waits this long after the last query, so screens fill in first. */
+const IDLE_MS = 300;
 
 let db: RelateDb | null = null;
 let g: Graph | null = null;
@@ -28,17 +31,22 @@ let graphFetch: Promise<Graph> | null = null;
 let engine: Promise<unknown> | null = null;
 let base = '/';
 let generation = 0;
+let lastQuery = 0;
 /** Per INTERACTS_WITH row: 1 once it is in the database. */
 let loaded = new Uint8Array(0);
 /** Ingredient name -> INTERACTS_WITH row numbers that touch it. */
 let byIngredient = new Map<string, number[]>();
 /** Product id -> ingredient names. */
 let contains = new Map<string, string[]>();
+/** Lowercase product name -> product id, for every product including deferred brands. */
+let productByName = new Map<string, string>();
+/** Brand products not written yet: id -> node properties. */
+let deferred = new Map<string, Record<string, unknown>>();
 
 const at = (file: string) => new URL(file, base).href;
 const post = (r: Response) => (self as unknown as Worker).postMessage(r);
 const progress = (p: Progress) => post({ id: -1, progress: p });
-const pause = () => new Promise((r) => setTimeout(r, 0));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function run(cypher: string, params?: Params): unknown[] {
   if (!db) throw new Error('graph not open');
@@ -69,8 +77,26 @@ function ingredientsOf(products: string[]): string[] {
   return products.flatMap((p) => (p.startsWith('ing:') ? [p.slice(4)] : contains.get(p) ?? []));
 }
 
-function ensure(products: string[]) {
-  loadInteractions([...new Set(ingredientsOf(products).flatMap((n) => byIngredient.get(n) ?? []))]);
+/** Writes deferred brand products (and what they contain) that are not in the database yet. */
+function writeProducts(ids: string[]) {
+  const rows = ids.filter((id) => deferred.has(id));
+  if (!rows.length) return;
+  run('UNWIND $rows AS r CREATE (n:Product) SET n = r', { rows: rows.map((id) => deferred.get(id)!) });
+  const links = rows.flatMap((id) => (contains.get(id) ?? []).map((i) => ({ a: id, b: i, p: {} })));
+  if (links.length) run(relCypher('Product|CONTAINS|Ingredient', g!), { rows: links });
+  rows.forEach((id) => deferred.delete(id));
+}
+
+/** Makes sure these products exist and every interaction of their ingredients is loaded. `names` are what the
+ * caregiver typed into "Can he have this?": a product name or a generic ingredient name, any case. */
+function ensure(products: string[], names: string[] = []) {
+  const ids = [...products];
+  for (const n of names) {
+    const id = productByName.get(n.toLowerCase());
+    ids.push(id ?? `ing:${n.toLowerCase()}`);
+  }
+  writeProducts(ids);
+  loadInteractions([...new Set(ingredientsOf(ids).flatMap((n) => byIngredient.get(n) ?? []))]);
 }
 
 async function load(extra: string[]): Promise<void> {
@@ -103,20 +129,30 @@ async function load(extra: string[]): Promise<void> {
     if (list) list.push(i);
     else contains.set(p, [i]);
   }
+  productByName = new Map();
+  deferred = new Map();
+  for (const p of graph.nodes.Product ?? []) {
+    productByName.set(String(p.name).toLowerCase(), String(p.id));
+    if (p.kind === 'brand') deferred.set(String(p.id), p);
+  }
 
   const steps: (() => void)[] = [];
   for (const [label, key] of Object.entries(graph.keys)) {
     steps.push(() => run(`CREATE INDEX ${label.toLowerCase()}_${key} IF NOT EXISTS FOR (n:${label}) ON (n.${key})`, {}));
-    const rows = graph.nodes[label] ?? [];
+    const rows = (graph.nodes[label] ?? []).filter((n) => !(label === 'Product' && deferred.has(String(n.id))));
     for (let i = 0; i < rows.length; i += 5000) steps.push(() => run(`UNWIND $rows AS r CREATE (n:${label}) SET n = r`, { rows: rows.slice(i, i + 5000) }));
   }
-  for (const [group, rows] of Object.entries(graph.rels)) {
+  for (const [group, all] of Object.entries(graph.rels)) {
     if (group === INTERACTS) continue;
+    const rows = group === 'Product|CONTAINS|Ingredient' ? all.filter(([p]) => !deferred.has(p)) : all;
     for (let i = 0; i < rows.length; i += 20000)
       steps.push(() => run(relCypher(group, graph), { rows: rows.slice(i, i + 20000).map(([a, b, pi]) => ({ a, b, p: graph.props[pi] ?? {} })) }));
   }
   const taking = (graph.rels['Patient|TAKES|Product'] ?? []).map(([, p]) => p);
-  steps.push(() => ensure([...taking, ...extra]));
+  const hot = new Set(ingredientsOf(taking));
+  steps.push(() => loadInteractions(inter.flatMap(([a, b], i) => (hot.has(a) && hot.has(b) ? [i] : []))));
+  // Medicines the caregiver added on this device: their products and all their interactions.
+  if (extra.length) steps.push(() => ensure(extra));
   steps.forEach((step, i) => {
     step();
     progress({ stage: 'load', pct: Math.round(((i + 1) / steps.length) * 100) });
@@ -128,8 +164,17 @@ async function load(extra: string[]): Promise<void> {
 async function loadRest(gen: number) {
   const total = loaded.length;
   let next = 0;
+  await sleep(1200);
+  // Brand products first, so search knows every brand name within a second or two.
+  while (gen === generation && deferred.size) {
+    while (performance.now() - lastQuery < IDLE_MS) await sleep(IDLE_MS);
+    if (gen !== generation) return;
+    writeProducts([...deferred.keys()].slice(0, 600));
+    await sleep(0);
+  }
   while (gen === generation) {
-    await pause();
+    await sleep(0);
+    while (performance.now() - lastQuery < IDLE_MS) await sleep(IDLE_MS);
     if (gen !== generation) return;
     const rows: number[] = [];
     while (next < total && rows.length < CHUNK) {
@@ -152,9 +197,10 @@ self.onmessage = async (e: MessageEvent<Request>) => {
       progress({ stage: 'ready', pct: 100, mode: 'memory' });
       post({ id: m.id, ok: true, mode: 'memory' });
     } else if (m.type === 'query') {
+      lastQuery = performance.now();
       post({ id: m.id, ok: true, rows: run(m.cypher, m.params) });
     } else if (m.type === 'ensure') {
-      ensure(m.products);
+      ensure(m.products ?? [], m.names ?? []);
       post({ id: m.id, ok: true });
     } else if (m.type === 'reset') {
       generation++;

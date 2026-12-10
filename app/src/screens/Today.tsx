@@ -24,11 +24,11 @@ export function FindingCard({ f, to }: { f: Finding; to?: string }) {
     </>
   );
   return to ? (
-    <Link to={to} className="block rounded-2xl bg-white p-4 shadow-lift">
+    <Link to={to} className="block h-full rounded-[22px] bg-white p-4 shadow-lift transition-shadow hover:shadow-float">
       {body}
     </Link>
   ) : (
-    <div className="rounded-2xl bg-white p-4 shadow-lift">{body}</div>
+    <div className="h-full rounded-[22px] bg-white p-4 shadow-lift">{body}</div>
   );
 }
 
@@ -45,25 +45,38 @@ export default function Today() {
 
   return (
     <div>
-      <div className="relative">
-        <img src="./hero.webp" alt="A daughter and her father at the kitchen table, looking at his medicines on her phone" className="aspect-[7/4] w-full object-cover" />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ground via-ground/80 to-transparent px-4 pb-1 pt-16">
-          <p className="text-[15px] text-ink-soft">{who ? `${who.patient}, ${who.age}` : ''}</p>
-          <h1 className="text-[28px] font-bold leading-[1.1]">
+      <div className="relative overflow-hidden lg:mx-4 lg:mt-4 lg:rounded-[28px] lg:shadow-lift">
+        <img src="./hero.webp" alt="A daughter and her father at the kitchen table, looking at his medicines on her phone" className="aspect-[7/4] w-full object-cover lg:aspect-[16/7]" />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ground via-ground/85 to-transparent px-4 pb-1 pt-20 lg:px-7 lg:pb-5">
+          <p className="text-[15px] font-semibold text-ink-soft">{who ? `${who.patient}, ${who.age}` : ''}</p>
+          <h1 className="max-w-[18ch] text-[30px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[40px]">
             {urgent.length ? `${urgent.length} things to raise with his doctors` : 'Nothing urgent found'}
           </h1>
         </div>
       </div>
-      <p className="px-4 pt-2 text-[15px] leading-snug text-ink-soft">
+      <p className="px-4 pt-3 text-[16px] leading-snug text-ink-soft lg:px-7">
         {meds.length} medicines from {realDoctors} doctors and the store shelf. No one of them sees the whole list. PillPath does.
       </p>
+      {urgent.length > 0 && (
+        <ul className="flex flex-wrap gap-2 px-4 pt-4 lg:px-7" aria-label="Summary">
+          {(['major', 'strong', 'stacked'] as const).map((sev) => {
+            const n = urgent.filter((f) => f.severity === sev).length;
+            return n ? (
+              <li key={sev}>
+                <Sticker severity={sev} className="!rotate-0 !rounded-full !px-3 !py-1 !text-[14px]" />
+                <span className="ml-1.5 text-[15px] font-bold tabular-nums">{n}</span>
+              </li>
+            ) : null;
+          })}
+        </ul>
+      )}
 
       {talk.length > 0 && (
         <Section title="Who needs to talk" note="Doctors whose prescriptions collide, and what about.">
-          <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+          <ul className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
             {talk.map((t) => (
-              <li key={`${t.a_id}-${t.b_id}`} className="w-[230px] shrink-0 snap-start">
-                <Link to={`/doctor/${t.a_id === 'self' ? t.b_id : t.a_id}`} className="block h-full rounded-2xl bg-white p-3 shadow-lift">
+              <li key={`${t.a_id}-${t.b_id}`} className="w-[230px] shrink-0 snap-start lg:w-auto">
+                <Link to={`/doctor/${t.a_id === 'self' ? t.b_id : t.a_id}`} className="block h-full rounded-[20px] bg-white p-3.5 shadow-lift transition-shadow hover:shadow-float">
                   <span className="flex items-center gap-1" aria-hidden>
                     <span className="h-3 w-8 rounded-full" style={{ background: lineColor(t.a_id) }} />
                     <span className="h-3 w-8 rounded-full" style={{ background: lineColor(t.b_id) }} />
@@ -79,7 +92,7 @@ export default function Today() {
         </Section>
       )}
 
-      <Section title="Ask about these soon" note="Serious interactions, enzyme effects, risks that add up, double doses.">
+      <Section grid title="Ask about these soon" note="Serious interactions, enzyme effects, risks that add up, double doses.">
         {urgent.map((f) => (
           <FindingCard key={f.key} f={f} to={findingHref(f)} />
         ))}
@@ -87,11 +100,11 @@ export default function Today() {
       </Section>
 
       {(moderate.length > 0 || minor.length > 0) && (
-        <Section title="Also worth asking" note={`${moderate.length} moderate and ${minor.length} minor or unclear interactions.`}>
+        <Section grid title="Also worth asking" note={`${moderate.length} moderate and ${minor.length} minor or unclear interactions.`}>
           {showMore ? (
             [...moderate, ...minor].map((f) => <FindingCard key={f.key} f={f} to={findingHref(f)} />)
           ) : (
-            <button type="button" onClick={() => setShowMore(true)} className="w-full rounded-2xl border-2 border-ink px-4 py-3 font-bold">
+            <button type="button" onClick={() => setShowMore(true)} className="w-full rounded-full bg-white px-4 py-3 font-bold shadow-lift lg:col-span-2">
               Show {moderate.length + minor.length} more
             </button>
           )}
