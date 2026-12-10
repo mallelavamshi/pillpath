@@ -1,12 +1,12 @@
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { onLog, type LogEntry } from '../relate/client';
 import { useGraph } from '../state';
 import { lineColor } from './colors';
 import { NAV, NavIcon, tabOf } from './nav';
 
-export const REPO = 'https://github.com/mallelavamshi/pillpath';
+import { REPO } from '../platform';
+
+export { REPO };
 
 /** Desktop navigation, drawn as a transit line: each page is a station, the current one is filled. */
 export function Sidebar() {
@@ -68,7 +68,7 @@ export function Sidebar() {
       </nav>
 
       <div className="mt-auto space-y-3 text-[13px] leading-snug text-ink-soft">
-        <EngineStatus />
+        <p>Everything stays on this device.</p>
         <p>
           Not medical advice.{' '}
           <a className="font-semibold text-ink underline decoration-ink/30 underline-offset-2" href={REPO}>
@@ -80,46 +80,3 @@ export function Sidebar() {
   );
 }
 
-/** One line on how the graph engine is doing; the full graph keeps arriving for a few seconds after first paint. */
-export function EngineStatus() {
-  const { stats, rest } = useGraph();
-  return (
-    <p className="flex items-start gap-2">
-      <span className={clsx('mt-[5px] h-2 w-2 shrink-0 rounded-full', rest >= 100 ? 'bg-line-kim' : 'animate-pulse bg-line-patel')} aria-hidden />
-      <span>
-        Relate graph on this device
-        {stats ? `: ${stats.nodes.toLocaleString()} nodes, ${stats.rels.toLocaleString()} relationships` : ''}
-        {rest < 100 ? `. Loading every known interaction (${rest}%)` : ''}
-      </span>
-    </p>
-  );
-}
-
-/** Wide screens: every Cypher statement this page has just run against Relate, newest first. */
-export function UnderTheHood() {
-  const [log, setLog] = useState<LogEntry[]>([]);
-  useEffect(() => {
-    const off = onLog(setLog);
-    return () => {
-      off();
-    };
-  }, []);
-  return (
-    <aside className="no-print sticky top-0 hidden h-[100dvh] w-[320px] shrink-0 overflow-y-auto py-8 pr-6 xl:block">
-      <h2 className="text-[15px] font-bold">Under the hood</h2>
-      <p className="mt-1 text-[13px] leading-snug text-ink-soft">
-        Every screen is a Cypher query on a Relate graph running in this tab as WebAssembly. No server sees his list.
-      </p>
-      <ul className="mt-4 space-y-1.5">
-        {[...log].reverse().slice(0, 18).map((e) => (
-          <li key={e.seq} className="rounded-xl bg-white/70 px-3 py-2 text-[13px] ring-1 ring-ink/[.05]">
-            <span className="block truncate font-semibold">{e.label}</span>
-            <span className="tabular-nums text-ink-soft">
-              {e.rows} rows in {e.ms} ms
-            </span>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  );
-}

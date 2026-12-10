@@ -9,7 +9,7 @@ import Medicines from './screens/Medicines';
 import Today from './screens/Today';
 import { GraphProvider, useGraph } from './state';
 import { Loader } from './ui/Loader';
-import { Sidebar, UnderTheHood } from './ui/Sidebar';
+import { Sidebar } from './ui/Sidebar';
 import { TabBar } from './ui/TabBar';
 
 export { REPO } from './ui/Sidebar';
@@ -37,7 +37,6 @@ function Shell() {
           </Routes>
         </div>
       </main>
-      <UnderTheHood />
       <TabBar />
     </div>
   );

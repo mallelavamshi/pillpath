@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { headline } from '../findings/copy';
 import { toRoute } from '../findings/route';
 import type { Finding } from '../findings/types';
+import { APK, inFrame, isNative } from '../platform';
 import { useGraph } from '../state';
 import { Disclaimer, Section, Sticker } from '../ui/bits';
 import { doctorLabel, lineColor } from '../ui/colors';
@@ -110,7 +111,24 @@ export default function Today() {
           )}
         </Section>
       )}
+      {!isNative() && !inFrame() && <WebVersion />}
       <Disclaimer />
+    </div>
+  );
+}
+
+/** Web visitors on a phone browser: what this page is, and where the Android app is. */
+function WebVersion() {
+  return (
+    <div className="mx-4 mt-8 rounded-[22px] bg-white p-5 shadow-lift">
+      <p className="font-bold">You are using PillPath on the web</p>
+      <p className="mt-1 text-[15px] leading-snug text-ink-soft">
+        This is the web version of the PillPath Android app. Its medicine library runs inside your browser (Relate, an
+        embedded graph database), so it keeps working offline, needs no AI service, and nothing about him is sent anywhere.
+      </p>
+      <a href={APK} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-ink px-4 py-2 text-[15px] font-bold text-white">
+        Get the Android app
+      </a>
     </div>
   );
 }

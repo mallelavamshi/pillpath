@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Q } from '../findings/queries';
 import { PATIENT, query } from '../relate/client';
 import { useGraph } from '../state';
-import { CypherToggle, Disclaimer, Header } from '../ui/bits';
+import { Disclaimer, Header } from '../ui/bits';
 import { lineColor } from '../ui/colors';
-import { EngineStatus } from '../ui/Sidebar';
 
 type NRow = { doctor: string; doctorName: string; specialty: string; product: string; productName: string; ingredient: string };
 type IRow = { a: string; b: string; level: string };
@@ -80,7 +79,7 @@ export default function Graph() {
 
   return (
     <div>
-      <Header title="His graph" />
+      <Header title="His medicine map" />
       <p className="px-4 text-[15px] leading-snug text-ink-soft">
         Each doctor is a coloured line; the stops are the ingredients in what they prescribed. Every chord across the middle is a known interaction. Tap a stop.
       </p>
@@ -159,82 +158,8 @@ export default function Graph() {
           </ul>
         </div>
       )}
-      <div className="space-y-3 px-4 pt-4">
-        <CypherToggle cypher={Q.interactions} params={{ patient: PATIENT }} label="Show the Cypher for the chords" />
-        <Console />
-        <div className="text-[13px] text-ink-soft">
-          <EngineStatus />
-        </div>
-      </div>
       <Disclaimer />
     </div>
   );
 }
 
-const EXAMPLES = [
-  { label: 'Ibuprofen: worst partners', cypher: "MATCH (:Ingredient {name: 'ibuprofen'})-[r:INTERACTS_WITH]-(x:Ingredient)\nWHERE r.level = 'Major'\nRETURN x.name AS ingredient ORDER BY ingredient LIMIT 25" },
-  { label: 'What grapefruit slows', cypher: "MATCH (:Ingredient {name: 'grapefruit juice'})-[:INHIBITS]->(e:Enzyme)<-[s:METABOLIZED_BY]-(x:Ingredient)\nRETURN e.name AS enzyme, x.name AS cleared, s.sensitivity AS sensitivity" },
-  { label: 'Store products hiding a sleep aid', cypher: "MATCH (p:Product {kind: 'otc'})-[:CONTAINS]->(i:Ingredient)-[:RAISES_RISK_OF]->(:Effect {name: 'Falls and drowsiness'})\nRETURN p.name AS product, i.name AS ingredient" },
-  { label: 'Graph size', cypher: 'MATCH (n) RETURN labels(n)[0] AS label, count(*) AS nodes ORDER BY nodes DESC' },
-];
-
-/** Run any Cypher against the graph in this tab. Changes made here last until the page reloads. */
-function Console() {
-  const [text, setText] = useState(EXAMPLES[0].cypher);
-  const [out, setOut] = useState<{ rows: Record<string, unknown>[]; ms: number } | { error: string } | null>(null);
-  async function run() {
-    const t = performance.now();
-    try {
-      const rows = await query<Record<string, unknown>>(text);
-      setOut({ rows, ms: Math.round(performance.now() - t) });
-    } catch (e) {
-      setOut({ error: e instanceof Error ? e.message : String(e) });
-    }
-  }
-  const cols = out && 'rows' in out && out.rows[0] ? Object.keys(out.rows[0]) : [];
-  return (
-    <div className="rounded-2xl bg-white p-4 shadow-lift">
-      <p className="font-bold">Ask the graph yourself</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {EXAMPLES.map((e) => (
-          <button key={e.label} type="button" onClick={() => setText(e.cypher)} className="rounded-full border-2 border-rule px-3 py-1 text-[13px] font-semibold">
-            {e.label}
-          </button>
-        ))}
-      </div>
-      <textarea
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        rows={4}
-        spellCheck={false}
-        aria-label="Cypher query"
-        className="mt-3 w-full rounded-xl bg-ink p-3 font-[ui-monospace,monospace] text-[12px] leading-relaxed text-[#E8EEF5]"
-      />
-      <button type="button" onClick={run} className="mt-2 rounded-full bg-ink px-5 py-2 font-bold text-white">
-        Run on this device
-      </button>
-      {out && 'error' in out && <p className="mt-3 text-[14px] text-sticker-red">{out.error}</p>}
-      {out && 'rows' in out && (
-        <div className="mt-3 overflow-x-auto">
-          <p className="text-[13px] text-ink-soft">
-            {out.rows.length} rows in {out.ms} ms
-          </p>
-          <table className="mt-1 w-full text-left text-[13px]">
-            <thead>
-              <tr className="border-b-2 border-ink">{cols.map((c) => <th key={c} className="py-1 pr-3">{c}</th>)}</tr>
-            </thead>
-            <tbody>
-              {out.rows.slice(0, 50).map((r, i) => (
-                <tr key={i} className="border-b border-rule">
-                  {cols.map((c) => (
-                    <td key={c} className="py-1 pr-3">{typeof r[c] === 'object' ? JSON.stringify(r[c]) : String(r[c])}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
-  );
-}

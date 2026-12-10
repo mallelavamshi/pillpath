@@ -1,9 +1,8 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { headline, whatToDo } from '../findings/copy';
 import { toRoute } from '../findings/route';
-import { PATIENT } from '../relate/client';
 import { useGraph } from '../state';
-import { CypherToggle, Disclaimer, Header, Sticker } from '../ui/bits';
+import { Disclaimer, Header, Sticker } from '../ui/bits';
 import { RouteMap } from '../ui/Route';
 
 export default function FindingDetail() {
@@ -38,9 +37,6 @@ export default function FindingDetail() {
           <p className="mt-1 text-[18px] leading-snug">{whatToDo(f, r)}</p>
         </div>
 
-        <div className="mt-4">
-          <CypherToggle cypher={f.cypher} params={{ patient: PATIENT }} />
-        </div>
         <p className="mt-3 text-[13px] leading-snug text-ink-soft">
           Sources: {f.kind === 'enzyme' ? 'U.S. FDA table of substrates, inhibitors and inducers' : f.kind === 'stacked' ? 'FDA prescribing information (curated)' : 'DDInter 2.0'}; product ingredients from RxNorm.
         </p>

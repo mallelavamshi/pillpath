@@ -105,14 +105,12 @@ describe('Today', () => {
 });
 
 describe('FindingDetail', () => {
-  it('shows the prescribers and, on request, the Cypher', () => {
+  it('shows the prescribers and no database jargon (a consumer screen)', () => {
     at(`/finding/${encodeURIComponent('k1')}`, <FindingDetail />, '/finding/:key');
     expect(screen.getByText('Dr. Asha Rao')).toBeInTheDocument();
     expect(screen.getByText('Store shelf')).toBeInTheDocument();
     expect(screen.queryByText(/direct query k1/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Show the Cypher/ }));
-    expect(screen.getByText(/direct query k1/)).toBeInTheDocument();
-    expect(screen.getByText(/\$patient = "walter"/)).toBeInTheDocument();
+    expect(screen.queryByText(/cypher|relate|node|relationship/i)).not.toBeInTheDocument();
   });
 });
 

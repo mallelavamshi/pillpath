@@ -5,7 +5,7 @@ import { canHave } from '../findings/run';
 import type { Finding } from '../findings/types';
 import { PATIENT, addMedicine, query } from '../relate/client';
 import { useGraph } from '../state';
-import { CypherToggle, Disclaimer, Header } from '../ui/bits';
+import { Disclaimer, Header } from '../ui/bits';
 import { KIND, ProductSearch, type Hit } from '../ui/ProductSearch';
 import { FindingCard, URGENT } from './Today';
 
@@ -96,7 +96,6 @@ export default function CanHave() {
             )}
             {'findings' in result && (
               <>
-                <CypherToggle cypher={Q.canHave} params={{ patient: PATIENT, q: result.name.toLowerCase() }} />
                 {result.hit && !onList && (
                   <button
                     type="button"

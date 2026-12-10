@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appName: 'PillPath',
   webDir: 'dist',
   server: { androidScheme: 'https' },
-  android: { backgroundColor: '#1B2433' },
+  android: { backgroundColor: '#F1F4F7' },
 };
 
 export default config;
