@@ -14,7 +14,7 @@ Win the **Relate by Neo4j Hackathon** ("Context, connected"). Submissions close 
 | Documentation and reproducibility | 15 | The README follows their template and gets a judge to a result in minutes. |
 | Creativity | 10 | Fresh against ~600 entries; at least four are already medication-safety checkers. |
 
-The user has no personal tie to the idea; the goal is to win. Required: public GitHub repo tagged `relate` (+ `relate-neo4j-hackathon`), README answering "how and why Relate, which mode", a persistent Relate store committed in the repo, Relate actually running, a 1–2 minute demo video, a statement of AI tools used.
+Required: public GitHub repo tagged `relate` (+ `relate-neo4j-hackathon`), README answering "how and why Relate, which mode", a persistent Relate store committed in the repo, Relate actually running, a 1–2 minute demo video, a statement of AI tools used.
 
 ## The product
 
@@ -92,7 +92,7 @@ Hosting: Cloudflare Workers static assets (`pillpath` on workers.dev), like `eve
 
 ## Assets and demo
 
-- Images (app icon, hero illustration of caregiver and father, empty states) generated with **Meta Muse** (key `META_API_KEY` in `C:\Users\91830\Documents\Everthere\.env`; never committed or printed).
+- Images (app icon, hero illustration of caregiver and father, empty states) generated with **Meta Muse** (key `META_API_KEY` in a local, git-ignored `.env`; never committed or printed).
 - Demo video 1:30–2:00: caregiver story → findings with paths → doctor sheet → "Can he have this?" in airplane mode on the phone → "Show the Cypher" / CLI → (MCP clip). Screen recordings plus a Remotion edit like EverThere's.
 
 ## Constraints

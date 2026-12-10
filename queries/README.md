@@ -24,6 +24,9 @@ relate query -d data/pillpath.rl --read-only --param patient=walter < queries/01
 | `talk-to-whom.cypher` | Which two doctors (or the store shelf) need to talk, and about what | `patient` |
 | `can-have.cypher` | "Can he have this?" without adding it | `patient`, `q` (exact lowercase name) |
 | `search.cypher` | Product and generic name search | `q` |
+| `medicines.cypher`, `doctors.cypher` | His list with who prescribed each; the doctors he sees | `patient` |
+| `explore-neighborhood.cypher` | Every doctor, product and ingredient around him (the medicine map's ring) | `patient` |
+| `explore-interactions.cypher` | Interactions among his own ingredients (the map's chords) | `patient` |
 | `add-medicine.cypher`, `add-generic.cypher`, `remove-medicine.cypher` | Edits the app makes | see file |
 
 Try: `--param q="st. john's wort"` with `can-have.cypher`.

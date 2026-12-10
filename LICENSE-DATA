@@ -1,0 +1,18 @@
+PillPath data license
+
+The graph in data/ (data/pillpath.rl, data/graph.json) and the app's copy of it
+are derived from DDInter 2.0 and are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Attribution:
+- Interaction data: DDInter 2.0 (Xiong et al., Nucleic Acids Research 2025),
+  https://ddinter2.scbdd.com, CC BY-NC-SA 4.0. Changes: drug names normalised,
+  pairs loaded as INTERACTS_WITH relationships with their severity level.
+- Enzyme data: U.S. FDA, Drug Development and Drug Interactions: Table of
+  Substrates, Inhibitors and Inducers (public domain, U.S. government work).
+- Product and brand data: RxNorm, U.S. National Library of Medicine, via the
+  RxNav API (RxNorm terms used under the UMLS terms for RxNorm's public subset).
+- Curated tables in data/curated/ cite their sources per row.
+
+Not medical advice.

@@ -108,6 +108,13 @@ export function PhoneFrame() {
             Neo4j's embedded graph database, compiled to WebAssembly, holds the whole medicine graph in this tab: 1,971
             ingredients, 234,981 interactions, 3,847 products, foods and drinks. Every screen is a Cypher query against it.
           </Point>
+          <Point title="Why not SQLite?">
+            Relate is embedded like SQLite (one file, no server), but every risk here is a path it can return and the app
+            can draw. Same question, same answer: 12 lines of Cypher against 44 lines and 19 joins of SQL.{' '}
+            <a className="font-semibold text-ink underline underline-offset-2" href={`${REPO}/blob/main/docs/why-a-graph.md`} target="_blank" rel="noreferrer">
+              See both
+            </a>
+          </Point>
           <Point title="No AI model, no server, no API keys.">
             Answers are graph paths over published data (DDInter 2.0, U.S. FDA, RxNorm), not text from an LLM. Nothing about
             the patient is sent anywhere.

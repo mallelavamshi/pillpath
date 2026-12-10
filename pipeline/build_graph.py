@@ -44,6 +44,7 @@ def batched(db, cypher: str, rows: list[dict], size: int = 20000) -> None:
 
 
 def load(db) -> None:
+    ddinter.download(RAW)  # fetches the DDInter 2.0 CSVs into data/raw on the first run
     drugs, pairs = ddinter.load(RAW)
     for label, key in KEYS.items():
         db.execute(f"CREATE INDEX {label.lower()}_{key} IF NOT EXISTS FOR (n:{label}) ON (n.{key})")
