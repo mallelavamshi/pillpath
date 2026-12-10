@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-ground text-ink font-sans antialiased; font-size: 17px; }
+:focus-visible { outline: 3px solid #2F7BD8; outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .print-plain { box-shadow: none !important; border: 0 !important; max-width: none !important; height: auto !important; overflow: visible !important; }
+}

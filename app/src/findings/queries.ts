@@ -9,6 +9,10 @@ import talkToWhom from '../../../queries/talk-to-whom.cypher?raw';
 import addMedicine from '../../../queries/add-medicine.cypher?raw';
 import addGeneric from '../../../queries/add-generic.cypher?raw';
 import removeMedicine from '../../../queries/remove-medicine.cypher?raw';
+import medicines from '../../../queries/medicines.cypher?raw';
+import doctors from '../../../queries/doctors.cypher?raw';
+import neighborhood from '../../../queries/explore-neighborhood.cypher?raw';
+import interactions from '../../../queries/explore-interactions.cypher?raw';
 
 export const FINDING_QUERIES = { direct, enzyme, stacked, duplicate };
-export const Q = { canHave, search, talkToWhom, addMedicine, addGeneric, removeMedicine };
+export const Q = { canHave, search, talkToWhom, addMedicine, addGeneric, removeMedicine, medicines, doctors, neighborhood, interactions };

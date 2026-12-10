@@ -101,3 +101,18 @@ def test_talk_to_whom(db):
     pairs = {frozenset((r["doctor_a"], r["doctor_b"])) for r in rows}
     assert frozenset(("Dr. Asha Rao", "Dr. Maria Lopez")) in pairs
     assert frozenset(("Dr. Maria Lopez", "Dr. Ken Patel")) in pairs
+
+
+def test_direct_explains_shared_risk(db):
+    rows = run(db, "01-direct.cypher")
+    r = next(r for r in rows if names_on(r, "Ingredient") == {"apixaban", "ibuprofen"})
+    assert "Bleeding" in r["why"]
+    assert {d["id"] for d in r["prescribers"]} == {"rao", "self"}
+
+
+def test_medicines_and_doctors(db):
+    meds = {r["name"]: r for r in run(db, "medicines.cypher")}
+    assert len(meds) == 10 and meds["Advil PM"]["doctor"] == "self"
+    assert set(meds["NyQuil Cold & Flu"]["ingredients"]) == {"acetaminophen", "dextromethorphan", "doxylamine"}
+    docs = run(db, "doctors.cypher")
+    assert [d["id"] for d in docs][-1] == "self" and docs[0]["patient"] == "Walter Hughes"

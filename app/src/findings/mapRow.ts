@@ -31,5 +31,6 @@ export function mapRow(row: FindingRow, cypher: string): Finding {
     prescribers: row.prescribers,
     path: toPathView(row.path),
     cypher,
+    why: row.why ?? [],
   };
 }

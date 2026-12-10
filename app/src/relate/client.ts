@@ -57,9 +57,32 @@ export function initGraph(): Promise<StoreMode> {
   return ready;
 }
 
+/** Every Cypher statement the app runs, for the "Relate in this tab" log judges see beside the phone. */
+export type LogEntry = { seq: number; label: string; cypher: string; params?: Params; ms: number; rows: number; at: number };
+const log: LogEntry[] = [];
+let seq = 0;
+const logListeners = new Set<(l: LogEntry[]) => void>();
+export function onLog(fn: (l: LogEntry[]) => void): () => void {
+  logListeners.add(fn);
+  fn(log);
+  return () => logListeners.delete(fn);
+}
+export function lastRun(cypher: string): LogEntry | undefined {
+  return [...log].reverse().find((e) => e.cypher === cypher);
+}
+const labelOf = (cypher: string) => {
+  const first = cypher.trim().split('\n')[0];
+  return first.startsWith('//') ? first.replace(/^\/\/\s*(PillPath:\s*)?/, '').split(/[.:(]/)[0].trim() : first.slice(0, 48);
+};
+
 export async function query<T = Record<string, unknown>>(cypher: string, params?: Params): Promise<T[]> {
   await initGraph();
-  return ((await send({ type: 'query', cypher, params })).rows ?? []) as T[];
+  const t = performance.now();
+  const rows = ((await send({ type: 'query', cypher, params })).rows ?? []) as T[];
+  log.push({ seq: ++seq, label: labelOf(cypher), cypher, params, ms: Math.round(performance.now() - t), rows: rows.length, at: Date.now() });
+  if (log.length > 60) log.shift();
+  logListeners.forEach((l) => l([...log]));
+  return rows;
 }
 
 /** Adds a catalog product (id) or a generic ingredient (id 'ing:<name>') to the patient's list, and remembers it. */

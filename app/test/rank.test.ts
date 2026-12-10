@@ -5,7 +5,7 @@ import type { Finding } from '../src/findings/types';
 const f = (key: string, severity: Finding['severity'], docs: number): Finding => ({
   key, kind: 'direct', severity, title: key, products: [], cypher: '',
   prescribers: Array.from({ length: docs }, (_, i) => ({ name: `d${i}`, specialty: 's' })),
-  path: { nodes: [], rels: [] },
+  path: { nodes: [], rels: [] }, why: [],
 });
 
 describe('rankFindings', () => {
