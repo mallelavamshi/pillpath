@@ -1,4 +1,4 @@
-# CareGuard — design
+# PillPath — design
 
 Date: 2026-12-10. Status: draft for approval.
 
@@ -18,7 +18,7 @@ The user has no personal tie to the idea; the goal is to win. Required: public G
 
 ## The product
 
-**CareGuard — one picture of all of a senior's medicines, across all their doctors.**
+**PillPath — one picture of all of a senior's medicines, across all their doctors.**
 
 User: a family caregiver (e.g. a daughter caring for her 78-year-old father). He sees four specialists, takes ~8 prescriptions plus over-the-counter pills, herbal tea and grapefruit. No doctor sees the whole list.
 
@@ -27,7 +27,7 @@ User: a family caregiver (e.g. a daughter caring for her 78-year-old father). He
 3. **Who needs to talk to whom** (the differentiator). Each finding names the prescribers whose prescriptions collide. A printable **doctor visit sheet** per doctor: "Bring this to Dr. Rao: 2 issues involving her prescriptions."
 4. **"Can he have this?"** Type grapefruit juice, St. John's wort, Advil, NyQuil → instant answer with its path, offline.
 
-Never say "safe". Say "No known interaction found in CareGuard's data — ask the pharmacist." "Not medical advice" is on every screen.
+Never say "safe". Say "No known interaction found in PillPath's data — ask the pharmacist." "Not medical advice" is on every screen.
 
 ## Approaches considered
 
@@ -37,12 +37,12 @@ Never say "safe". Say "No known interaction found in CareGuard's data — ask th
 
 ## How it uses Relate
 
-- **Mode: single file.** `data/careguard.rl`, committed. One portable file holds the reference graph and the demo patient; the same file is what the browser loads, what the CLI queries and what the MCP server serves.
+- **Mode: single file.** `data/pillpath.rl`, committed. One portable file holds the reference graph and the demo patient; the same file is what the browser loads, what the CLI queries and what the MCP server serves.
 - **Codec:** written with a **JSON checkpoint** (`relate clone --to-snapshot-format json`), because the wasm32 build reads JSON/Markdown checkpoints only. One file serves CLI, browser, APK and MCP.
-- **Browser:** `@relate/relate-wasm` in a Web Worker. `RelateDb.cloneBundle(bytes, "opfs://careguard")` gives a writable on-device copy, so the caregiver's edits persist; "Reset demo" re-clones. If OPFS fails (e.g. in the Android WebView), fall back to `RelateDb.openBundle(bytes)` read-only plus the patient's edits replayed into an in-memory `RelateDb` — builder's call, but edits must work in the demo.
+- **Browser:** `@relate/relate-wasm` in a Web Worker. `RelateDb.cloneBundle(bytes, "opfs://pillpath")` gives a writable on-device copy, so the caregiver's edits persist; "Reset demo" re-clones. If OPFS fails (e.g. in the Android WebView), fall back to `RelateDb.openBundle(bytes)` read-only plus the patient's edits replayed into an in-memory `RelateDb` — builder's call, but edits must work in the demo.
 - **Findings are Cypher run at view time against the graph**, not precomputed in JS. Each finding card has a "Show the Cypher" toggle with the query and the returned path, so judges see Relate working.
 - **CLI:** `queries/*.cypher` (one per finding type and a few explorations) with exact `relate` commands in the README.
-- **MCP (stretch, high value):** `relate serve --database data/careguard.rl --mcp 7475` plus a Claude Desktop/Claude Code config snippet; a 10-second video clip of an agent asking "Can Walter take Advil PM?".
+- **MCP (stretch, high value):** `relate serve --database data/pillpath.rl --mcp 7475` plus a Claude Desktop/Claude Code config snippet; a 10-second video clip of an agent asking "Can Walter take Advil PM?".
 
 ## Graph model
 
@@ -88,7 +88,7 @@ Web app (also the APK), phone-first, polished, warm "caregiver" look; desktop sh
 5. **Doctor visit sheet** — per prescriber, printable.
 6. **Graph explorer** — the patient's neighborhood drawn interactively (library is builder's call), with a Cypher console for judges.
 
-Hosting: Cloudflare Workers static assets (`careguard` on workers.dev), like `everthere-web`. APK: Capacitor Android, sideloaded on the user's phone for filming; also attached to a GitHub release.
+Hosting: Cloudflare Workers static assets (`pillpath` on workers.dev), like `everthere-web`. APK: Capacitor Android, sideloaded on the user's phone for filming; also attached to a GitHub release.
 
 ## Assets and demo
 
