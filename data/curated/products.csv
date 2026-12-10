@@ -1,0 +1,154 @@
+product_id,name,kind,ingredients,rxcui
+eliquis,Eliquis,rx,apixaban,1364436
+xarelto,Xarelto,rx,rivaroxaban,1114199
+coumadin,Coumadin,rx,warfarin,202421
+plavix,Plavix,rx,clopidogrel,174742
+brilinta,Brilinta,rx,ticagrelor,1116636
+norvasc,Norvasc,rx,amlodipine,58927
+lipitor,Lipitor,rx,atorvastatin,153165
+zocor,Zocor,rx,simvastatin,196503
+crestor,Crestor,rx,rosuvastatin,320864
+pravachol,Pravachol,rx,pravastatin,203333
+zestril,Zestril,rx,lisinopril,196472
+cozaar,Cozaar,rx,losartan,151558
+diovan,Diovan,rx,valsartan,216652
+lopressor,Lopressor,rx,metoprolol,203344
+toprol-xl,Toprol XL,rx,metoprolol,
+coreg,Coreg,rx,carvedilol,216221
+bystolic,Bystolic,rx,nebivolol,751613
+lasix,Lasix,rx,furosemide,202991
+microzide,Microzide,rx,hydrochlorothiazide,
+aldactone,Aldactone,rx,spironolactone,151317
+cardizem,Cardizem,rx,diltiazem,203494
+calan,Calan,rx,verapamil,203490
+lanoxin,Lanoxin,rx,digoxin,202988
+pacerone,Pacerone,rx,amiodarone,219038
+multaq,Multaq,rx,dronedarone,677229
+entresto,Entresto,rx,sacubitril;valsartan,1656341
+caduet,Caduet,rx,amlodipine;atorvastatin,404914
+hyzaar,Hyzaar,rx,losartan;hydrochlorothiazide,217681
+zestoretic,Zestoretic,rx,lisinopril;hydrochlorothiazide,85783
+vytorin,Vytorin,rx,ezetimibe;simvastatin,495215
+zetia,Zetia,rx,ezetimibe,353099
+tricor,Tricor,rx,fenofibrate,220456
+lopid,Lopid,rx,gemfibrozil,202999
+glucophage,Glucophage,rx,metformin,151827
+glucotrol,Glucotrol,rx,glipizide,203680
+amaryl,Amaryl,rx,glimepiride,
+januvia,Januvia,rx,sitagliptin,638596
+jardiance,Jardiance,rx,empagliflozin,1545659
+farxiga,Farxiga,rx,dapagliflozin,1486972
+lantus,Lantus,rx,insulin glargine,261551
+actos,Actos,rx,pioglitazone,261442
+prandin,Prandin,rx,repaglinide,
+synthroid,Synthroid,rx,levothyroxine,224920
+nexium,Nexium,rx,esomeprazole,284799
+protonix,Protonix,rx,pantoprazole,261624
+zoloft,Zoloft,rx,sertraline,82728
+celexa,Celexa,rx,citalopram,215928
+lexapro,Lexapro,rx,escitalopram,352741
+prozac,Prozac,rx,fluoxetine,58827
+paxil,Paxil,rx,paroxetine,114228
+cymbalta,Cymbalta,rx,duloxetine,482574
+effexor-xr,Effexor XR,rx,venlafaxine,
+wellbutrin,Wellbutrin,rx,bupropion,42568
+desyrel,Desyrel,rx,trazodone,
+remeron,Remeron,rx,mirtazapine,134774
+elavil,Elavil,rx,amitriptyline,42940
+ambien,Ambien,rx,zolpidem,131725
+ativan,Ativan,rx,lorazepam,202479
+xanax,Xanax,rx,alprazolam,202363
+valium,Valium,rx,diazepam,202472
+neurontin,Neurontin,rx,gabapentin,196498
+lyrica,Lyrica,rx,pregabalin,593441
+ultram,Ultram,rx,tramadol,220606
+norco,Norco,rx,hydrocodone;acetaminophen,218772
+percocet,Percocet,rx,oxycodone;acetaminophen,42844
+oxycontin,OxyContin,rx,oxycodone,218986
+flexeril,Flexeril,rx,cyclobenzaprine,
+zanaflex,Zanaflex,rx,tizanidine,153736
+ditropan-xl,Ditropan XL,rx,oxybutynin,
+detrol,Detrol,rx,tolterodine,216511
+myrbetriq,Myrbetriq,rx,mirabegron,1300792
+flomax,Flomax,rx,tamsulosin,190283
+proscar,Proscar,rx,finasteride,196476
+cardura,Cardura,rx,doxazosin,196468
+aricept,Aricept,rx,donepezil,135446
+namenda,Namenda,rx,memantine,405206
+seroquel,Seroquel,rx,quetiapine,83553
+haldol,Haldol,rx,haloperidol,151839
+risperdal,Risperdal,rx,risperidone,152318
+zyprexa,Zyprexa,rx,olanzapine,135423
+sinemet,Sinemet,rx,carbidopa;levodopa,36572
+requip,Requip,rx,ropinirole,
+fosamax,Fosamax,rx,alendronic acid,114265
+celebrex,Celebrex,rx,celecoxib,215927
+mobic,Mobic,rx,meloxicam,152699
+zyloprim,Zyloprim,rx,allopurinol,203600
+colcrys,Colcrys,rx,colchicine,858068
+rayos,Rayos,rx,prednisone,1303126
+medrol,Medrol,rx,methylprednisolone,202702
+cipro,Cipro,rx,ciprofloxacin,203563
+levaquin,Levaquin,rx,levofloxacin,217992
+zithromax,Zithromax,rx,azithromycin,196474
+biaxin,Biaxin,rx,clarithromycin,203729
+bactrim,Bactrim,rx,sulfamethoxazole;trimethoprim,151399
+keflex,Keflex,rx,cephalexin,203167
+diflucan,Diflucan,rx,fluconazole,202813
+zofran,Zofran,rx,ondansetron,
+reglan,Reglan,rx,metoclopramide,9230
+spiriva,Spiriva,rx,tiotropium,274535
+singulair,Singulair,rx,montelukast,153889
+klor-con,Klor-Con,rx,potassium chloride,217905
+plaquenil,Plaquenil,rx,hydroxychloroquine,202462
+dilantin,Dilantin,rx,phenytoin,202740
+tegretol,Tegretol,rx,carbamazepine,203029
+keppra,Keppra,rx,levetiracetam,261547
+depakote,Depakote,rx,valproic acid,216459
+lamictal,Lamictal,rx,lamotrigine,196502
+viagra,Viagra,rx,sildenafil,190465
+cialis,Cialis,rx,tadalafil,303263
+rifadin,Rifadin,rx,rifampicin,202953
+theo-24,Theo-24,rx,theophylline,203388
+vistaril,Vistaril,rx,hydroxyzine,282519
+advil,Advil,otc,ibuprofen,153010
+motrin-ib,Motrin IB,otc,ibuprofen,202488
+aleve,Aleve,otc,naproxen,215101
+bayer-aspirin,Bayer Aspirin,otc,acetylsalicylic acid,215568
+bayer-low-dose-aspirin,Bayer Low Dose Aspirin,otc,acetylsalicylic acid,
+excedrin-extra-strength,Excedrin Extra Strength,otc,acetaminophen;acetylsalicylic acid;caffeine,
+tylenol,Tylenol,otc,acetaminophen,202433
+tylenol-extra-strength,Tylenol Extra Strength,otc,acetaminophen,
+tylenol-pm,Tylenol PM,otc,acetaminophen;diphenhydramine,220581
+advil-pm,Advil PM,otc,ibuprofen;diphenhydramine,
+aleve-pm,Aleve PM,otc,naproxen;diphenhydramine,1550958
+benadryl,Benadryl,otc,diphenhydramine,203457
+zzzquil,ZzzQuil,otc,diphenhydramine,1233547
+unisom-sleeptabs,Unisom SleepTabs,otc,doxylamine,
+nyquil-cold-flu,NyQuil Cold & Flu,otc,acetaminophen;dextromethorphan;doxylamine,
+dayquil-cold-flu,DayQuil Cold & Flu,otc,acetaminophen;dextromethorphan;phenylephrine,
+delsym,Delsym,otc,dextromethorphan,3146
+sudafed,Sudafed,otc,pseudoephedrine,203302
+sudafed-pe,Sudafed PE,otc,phenylephrine,603256
+claritin,Claritin,otc,loratadine,203576
+zyrtec,Zyrtec,otc,cetirizine,58930
+allegra,Allegra,otc,fexofenadine,324026
+chlor-trimeton,Chlor-Trimeton,otc,chlorpheniramine,202384
+dramamine,Dramamine,otc,dimenhydrinate,151666
+bonine,Bonine,otc,meclizine,1694
+pepto-bismol,Pepto-Bismol,otc,bismuth subsalicylate,54536
+imodium,Imodium,otc,loperamide,151889
+prilosec-otc,Prilosec OTC,otc,omeprazole,
+pepcid-ac,Pepcid AC,otc,famotidine,
+tums,Tums,otc,calcium carbonate,220508
+phillips-milk-of-magnesia,Phillips' Milk of Magnesia,otc,magnesium hydroxide,219233
+miralax,MiraLAX,otc,polyethylene glycol (3350),261575
+dulcolax,Dulcolax,otc,bisacodyl,151672
+gas-x,Gas-X,otc,simethicone,217263
+melatonin,Melatonin,otc,melatonin,6711
+fish-oil,Fish oil,otc,omega-3 fatty acids,4419
+grapefruit-juice,Grapefruit juice,food,grapefruit juice,
+alcohol-beer-wine-spirits,"Alcohol (beer, wine, spirits)",food,ethanol,
+st-john-s-wort,St. John's wort,herb,st. john's wort,
+ginkgo-biloba,Ginkgo biloba,herb,ginkgo biloba,
+garlic-supplement,Garlic supplement,herb,garlic,

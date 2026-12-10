@@ -1,0 +1,22 @@
+{
+  "patient": {"id": "walter", "name": "Walter Hughes", "age": 78},
+  "prescribers": [
+    {"id": "rao", "name": "Dr. Asha Rao", "specialty": "Cardiology"},
+    {"id": "lopez", "name": "Dr. Maria Lopez", "specialty": "Primary care"},
+    {"id": "kim", "name": "Dr. Daniel Kim", "specialty": "Urology"},
+    {"id": "patel", "name": "Dr. Ken Patel", "specialty": "Orthopedics"},
+    {"id": "self", "name": "Store-bought", "specialty": "Self"}
+  ],
+  "medicines": [
+    {"product": "Eliquis", "prescriber": "rao", "dose": "5 mg twice a day"},
+    {"product": "Norvasc", "prescriber": "rao", "dose": "10 mg every morning"},
+    {"product": "Zocor", "prescriber": "lopez", "dose": "40 mg at bedtime"},
+    {"product": "Zoloft", "prescriber": "lopez", "dose": "50 mg every morning"},
+    {"product": "Ditropan XL", "prescriber": "kim", "dose": "10 mg daily"},
+    {"product": "Ultram", "prescriber": "patel", "dose": "50 mg as needed for knee pain"},
+    {"product": "Advil PM", "prescriber": "self", "dose": "2 caplets some nights"},
+    {"product": "Tylenol Extra Strength", "prescriber": "self", "dose": "2 caplets for aches"},
+    {"product": "NyQuil Cold & Flu", "prescriber": "self", "dose": "When he has a cold"},
+    {"product": "Grapefruit juice", "prescriber": "self", "dose": "A glass with breakfast"}
+  ]
+}

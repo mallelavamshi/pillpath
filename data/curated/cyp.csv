@@ -1,0 +1,77 @@
+name,relation,enzyme,strength,source
+grapefruit juice,INHIBITS,CYP3A,strong,FDA DDI table (strong/moderate depending on amount)
+clarithromycin,INHIBITS,CYP3A,strong,FDA DDI table
+itraconazole,INHIBITS,CYP3A,strong,FDA DDI table
+ketoconazole,INHIBITS,CYP3A,strong,FDA DDI table
+diltiazem,INHIBITS,CYP3A,moderate,FDA DDI table
+verapamil,INHIBITS,CYP3A,moderate,FDA DDI table
+erythromycin,INHIBITS,CYP3A,moderate,FDA DDI table
+fluconazole,INHIBITS,CYP3A,moderate,FDA DDI table
+dronedarone,INHIBITS,CYP3A,moderate,FDA DDI table
+ciprofloxacin,INHIBITS,CYP3A,moderate,FDA DDI table
+ticagrelor,INHIBITS,CYP3A,weak,FDA DDI table
+amiodarone,INHIBITS,CYP3A,weak,FDA DDI table
+st. john's wort,INDUCES,CYP3A,strong,FDA DDI table
+rifampicin,INDUCES,CYP3A,strong,FDA DDI table
+carbamazepine,INDUCES,CYP3A,strong,FDA DDI table
+phenytoin,INDUCES,CYP3A,strong,FDA DDI table
+simvastatin,METABOLIZED_BY,CYP3A,sensitive,FDA DDI table
+atorvastatin,METABOLIZED_BY,CYP3A,moderate,FDA DDI table
+amlodipine,METABOLIZED_BY,CYP3A,moderate,FDA label
+apixaban,METABOLIZED_BY,CYP3A,moderate,FDA label
+rivaroxaban,METABOLIZED_BY,CYP3A,moderate,FDA label
+oxybutynin,METABOLIZED_BY,CYP3A,moderate,FDA label
+zolpidem,METABOLIZED_BY,CYP3A,moderate,FDA label
+alprazolam,METABOLIZED_BY,CYP3A,sensitive,FDA DDI table
+sildenafil,METABOLIZED_BY,CYP3A,sensitive,FDA DDI table
+tadalafil,METABOLIZED_BY,CYP3A,moderate,FDA label
+quetiapine,METABOLIZED_BY,CYP3A,sensitive,FDA DDI table
+oxycodone,METABOLIZED_BY,CYP3A,moderate,FDA label
+tramadol,METABOLIZED_BY,CYP3A,moderate,FDA label
+diltiazem,METABOLIZED_BY,CYP3A,moderate,FDA label
+ticagrelor,METABOLIZED_BY,CYP3A,sensitive,FDA DDI table
+tamsulosin,METABOLIZED_BY,CYP3A,moderate,FDA label
+fluoxetine,INHIBITS,CYP2D6,strong,FDA DDI table
+paroxetine,INHIBITS,CYP2D6,strong,FDA DDI table
+bupropion,INHIBITS,CYP2D6,strong,FDA DDI table
+duloxetine,INHIBITS,CYP2D6,moderate,FDA DDI table
+mirabegron,INHIBITS,CYP2D6,moderate,FDA DDI table
+sertraline,INHIBITS,CYP2D6,weak,FDA DDI table
+tramadol,METABOLIZED_BY,CYP2D6,sensitive,FDA label (activation to active metabolite)
+dextromethorphan,METABOLIZED_BY,CYP2D6,sensitive,FDA DDI table
+metoprolol,METABOLIZED_BY,CYP2D6,sensitive,FDA DDI table
+nebivolol,METABOLIZED_BY,CYP2D6,sensitive,FDA DDI table
+venlafaxine,METABOLIZED_BY,CYP2D6,sensitive,FDA DDI table
+tolterodine,METABOLIZED_BY,CYP2D6,sensitive,FDA DDI table
+carvedilol,METABOLIZED_BY,CYP2D6,moderate,FDA label
+hydrocodone,METABOLIZED_BY,CYP2D6,moderate,FDA label
+donepezil,METABOLIZED_BY,CYP2D6,moderate,FDA label
+fluconazole,INHIBITS,CYP2C9,moderate,FDA DDI table
+amiodarone,INHIBITS,CYP2C9,moderate,FDA DDI table
+rifampicin,INDUCES,CYP2C9,moderate,FDA DDI table
+warfarin,METABOLIZED_BY,CYP2C9,sensitive,FDA DDI table
+celecoxib,METABOLIZED_BY,CYP2C9,sensitive,FDA DDI table
+glimepiride,METABOLIZED_BY,CYP2C9,moderate,FDA label
+glipizide,METABOLIZED_BY,CYP2C9,moderate,FDA label
+losartan,METABOLIZED_BY,CYP2C9,moderate,FDA label
+phenytoin,METABOLIZED_BY,CYP2C9,sensitive,FDA label
+ibuprofen,METABOLIZED_BY,CYP2C9,moderate,FDA label
+fluconazole,INHIBITS,CYP2C19,strong,FDA DDI table
+omeprazole,INHIBITS,CYP2C19,moderate,FDA DDI table
+esomeprazole,INHIBITS,CYP2C19,moderate,FDA DDI table
+clopidogrel,METABOLIZED_BY,CYP2C19,sensitive,FDA label (activation; less effect when blocked)
+citalopram,METABOLIZED_BY,CYP2C19,moderate,FDA label
+escitalopram,METABOLIZED_BY,CYP2C19,moderate,FDA label
+omeprazole,METABOLIZED_BY,CYP2C19,sensitive,FDA DDI table
+pantoprazole,METABOLIZED_BY,CYP2C19,moderate,FDA label
+ciprofloxacin,INHIBITS,CYP1A2,strong,FDA DDI table
+tizanidine,METABOLIZED_BY,CYP1A2,sensitive,FDA DDI table
+theophylline,METABOLIZED_BY,CYP1A2,moderate,FDA DDI table
+melatonin,METABOLIZED_BY,CYP1A2,sensitive,FDA DDI table
+duloxetine,METABOLIZED_BY,CYP1A2,moderate,FDA label
+ropinirole,METABOLIZED_BY,CYP1A2,moderate,FDA label
+olanzapine,METABOLIZED_BY,CYP1A2,moderate,FDA label
+gemfibrozil,INHIBITS,CYP2C8,strong,FDA DDI table
+clopidogrel,INHIBITS,CYP2C8,moderate,FDA DDI table
+pioglitazone,METABOLIZED_BY,CYP2C8,moderate,FDA DDI table
+repaglinide,METABOLIZED_BY,CYP2C8,sensitive,FDA DDI table
