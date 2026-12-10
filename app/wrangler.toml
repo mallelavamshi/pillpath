@@ -1,0 +1,8 @@
+# The hosted PillPath web app: static assets only, no server code. Relate runs in the visitor's browser as WebAssembly
+# and nothing about the patient is sent anywhere. Deploy: npm run build && npx wrangler deploy
+name = "pillpath"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
