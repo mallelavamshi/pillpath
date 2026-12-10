@@ -6,4 +6,4 @@ export const isNative = (): boolean =>
 export const inFrame = (): boolean => window.self !== window.top;
 
 export const REPO = 'https://github.com/mallelavamshi/pillpath';
-export const APK = `${REPO}/releases/latest`;
+export const APK = `${REPO}/releases/latest/download/PillPath.apk`;
