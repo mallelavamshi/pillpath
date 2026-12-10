@@ -11,3 +11,6 @@ app/public/graph.json
 app/public/pillpath.rl
 app/public/graph-version.json
 scripts/out/
+
+# Raw screen recordings (large); the edited video ships with the release
+docs/video/raw/

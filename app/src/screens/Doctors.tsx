@@ -31,9 +31,9 @@ export function Doctors() {
                   <span className="block font-bold">{urgent} serious</span>
                   <span className="block text-ink-soft">{mine.length} in all</span>
                 </span>
-                <span className="text-[22px] leading-none text-ink-faint" aria-hidden>
-                  ›
-                </span>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-ink-faint" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
               </Link>
             </li>
           );
