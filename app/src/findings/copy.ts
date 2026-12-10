@@ -9,7 +9,7 @@ export const STICKER: Record<Severity, { text: string; cls: string }> = {
   minor: { text: 'Minor or unclear', cls: 'bg-sticker-gray text-ink' },
 };
 
-export const NOT_FOUND = "No known interaction found in PillPath's data — ask the pharmacist.";
+export const NOT_FOUND = 'Nothing on record with his medicines.';
 export const NOT_IN_DATA = "Not in PillPath's data — ask the pharmacist.";
 export const DISCLAIMER = 'Not medical advice. PillPath helps you ask better questions; it does not replace a doctor or pharmacist.';
 

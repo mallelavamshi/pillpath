@@ -14,3 +14,4 @@ scripts/out/
 
 # Raw screen recordings (large); the edited video ships with the release
 docs/video/raw/
+bench/pillpath.sqlite

@@ -73,8 +73,8 @@ export default function CanHave() {
                 {result.hit && (
                   <p className="text-[15px] leading-snug text-ink-soft">
                     {result.hit.ingredients.length
-                      ? `PillPath knows ${result.name} (${KIND[result.hit.kind] ?? result.hit.kind}: ${result.hit.ingredients.join(', ')}). None of that is linked to what he takes in DDInter, the FDA tables or PillPath's food rules.`
-                      : `PillPath knows ${['food', 'drink'].includes(result.hit.kind) ? result.name.toLowerCase() : result.name} as a ${KIND[result.hit.kind] ?? 'product'}. Its sources record no interactions for it with any medicine.`}
+                      ? `PillPath knows ${result.name} (${KIND[result.hit.kind] ?? result.hit.kind}: ${result.hit.ingredients.join(', ')}). None of that is linked to anything he takes in DDInter, the FDA tables or PillPath's food rules. Ask the pharmacist if you're unsure.`
+                      : `PillPath knows ${['food', 'drink'].includes(result.hit.kind) ? result.name.toLowerCase() : result.name} as a ${KIND[result.hit.kind] ?? 'product'}, and its sources list no interactions with anything he takes. Ask the pharmacist if you're unsure.`}
                   </p>
                 )}
               </>
