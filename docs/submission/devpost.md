@@ -18,7 +18,7 @@ A caregiver's offline map of a senior's polypharmacy. Relate finds every risky c
 
 ## Video demo link
 
-(paste the video link here once it is uploaded)
+https://www.youtube.com/watch?v=IwyojBP2LSM
 
 ## Built with
 

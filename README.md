@@ -3,7 +3,7 @@
 Every medicine, every doctor, one picture: PillPath finds the risky combinations in a senior's medicines as paths
 through a **Relate** graph, and tells the family caregiver which doctors need to talk.
 
-**[Open the web app](https://pillpath.m-vamshikrishna22.workers.dev)** · **[Download the Android APK](https://github.com/mallelavamshi/pillpath/releases/latest)** · [Why a graph, not SQLite?](docs/why-a-graph.md)
+**[Watch the demo](https://www.youtube.com/watch?v=IwyojBP2LSM)** · **[Open the web app](https://pillpath.m-vamshikrishna22.workers.dev)** · **[Download the Android APK](https://github.com/mallelavamshi/pillpath/releases/latest)** · [Why a graph, not SQLite?](docs/why-a-graph.md)
 
 <p>
 <img src="docs/img/today.png" width="19%" alt="Today: 10 things to raise with his doctors">
