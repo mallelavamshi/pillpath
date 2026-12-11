@@ -20,3 +20,8 @@ long rows shortened.
 5. `npm ci && npm run render` writes `out/pillpath-demo.mp4`.
 
 Font: Atkinson Hyperlegible Next (SIL Open Font License), as in the app.
+
+## Thumbnails
+
+`npx remotion still src/index.ts ThumbDevpost` (1500x1000) and `ThumbYouTube` (1280x720), from three frames of the
+recordings saved in `public/thumb/`. Copies are in [`docs/submission/`](../docs/submission/).
