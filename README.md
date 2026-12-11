@@ -18,6 +18,13 @@ through a **Relate** graph, and tells the family caregiver which doctors need to
 No AI model, no server, no API keys: every answer is a Cypher query against a Relate graph that runs on the device,
 in the browser tab or inside the Android app, and keeps working offline.
 
+**The problem has a name: polypharmacy.** One older adult, several prescribers, a store shelf and many medicines, and
+the risk lives in the connections between them. It is many-to-many at every step: one product holds several
+ingredients, the median ingredient interacts with 191 others in DDInter, and one liver enzyme ties many medicines
+together. In PillPath's FDA table, CYP3A clears 16 medicines and is slowed or sped up by 16 medicines, foods and herbs:
+254 possible risky pairs behind a single node. A table of pairs has to list each one; Relate finds them by following
+two relationships ([`queries/02-enzyme.cypher`](queries/02-enzyme.cypher)).
+
 ## Use case
 
 Walter Hughes is 78. He sees a cardiologist, a primary-care doctor, a urologist and an orthopedist, and buys his own

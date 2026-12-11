@@ -8,7 +8,7 @@ PillPath
 
 ## Elevator pitch (200 characters max)
 
-A caregiver's offline map of a senior's medicines. Relate finds every risky combination as a graph path and shows which doctors need to talk. On the phone, no server, no AI.
+A caregiver's offline map of a senior's polypharmacy. Relate finds every risky combination as a graph path and shows which doctors need to talk. On the phone, no server, no AI.
 
 ## Try it out (links)
 
@@ -50,6 +50,10 @@ brand names, not the fact that two of them share an ingredient or that breakfast
 that clears five of them. The risk is in the connections between records no one sees together, which is exactly
 what a graph is for.
 
+The problem has a clinical name, polypharmacy, and its shape is many-to-many: one patient has many prescribers, one
+product many ingredients, and one liver enzyme many medicines. In PillPath's FDA table, CYP3A alone clears 16
+medicines and is slowed or sped up by 16 medicines, foods and herbs: 254 possible risky pairs behind a single node.
+
 ### What it does
 
 PillPath follows one demo patient, Walter Hughes, 78: ten medicines from four doctors and the store shelf.
@@ -88,6 +92,10 @@ It works in airplane mode, needs no account, and nothing about the patient leave
   that must never leave the device. A single file ships like SQLite but answers graph questions.
 - **What the graph models:** Patient, Prescriber, Product, Ingredient, Enzyme and Effect nodes, connected by SEES,
   TAKES, PRESCRIBED, CONTAINS, INTERACTS_WITH, METABOLIZED_BY, INHIBITS, INDUCES and RAISES_RISK_OF.
+- **Why the problem is a graph:** polypharmacy is many-to-many at every step: patient to prescribers, product to
+  ingredients, ingredient to its interactions (a median of 191 in DDInter), and enzyme to the medicines it clears and
+  the ones that change it. A table of pairs has to list CYP3A's 254 possible pairs one by one; the enzyme query
+  (`queries/02-enzyme.cypher`) finds them by following two relationships through one node.
 - **Relate features used:** multi-hop patterns (doctor to product to ingredient to ingredient, and back out to the
   other doctor), `CALL { ... UNION ... }` and `EXISTS { }` subqueries, relationship property filters
   (`{for_patient: $patient}`, interaction level, enzyme strength), parameters, `collect()` into per-doctor-pair issue
