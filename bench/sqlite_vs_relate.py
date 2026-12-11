@@ -201,7 +201,7 @@ The Cypher pattern reads like the route PillPath draws on screen:
 The path the query matches *is* the explanation the caregiver reads. In SQL the path exists only as a row of
 joined columns that the app would have to rebuild.
 
-And adding a new kind of thing is free in the graph. When PillPath learned 220 foods and drinks and 3,474 brand
+And adding a new kind of thing is free in the graph. When PillPath learned 222 foods and drinks and 3,474 brand
 names, a glass of tequila became just another `Product` that `CONTAINS` ethanol: every existing query found its
 interactions unchanged. In the relational schema each new kind of connection is a new table, and every query that
 should see it grows another `JOIN`.

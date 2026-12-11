@@ -1,6 +1,6 @@
 # PillPath queries
 
-Every finding in the app is one of these Cypher files, run against `data/pillpath.rl` at view time.
+Every finding in the app is one of these Cypher files, run against `data/pillpath.rl` (the CLI and the tests) or its export `data/graph.json`, which the app loads into Relate on the device.
 The app, the tests (`pipeline/tests/test_queries.py`) and you in the `relate` CLI run the same files.
 
 PowerShell:

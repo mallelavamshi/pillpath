@@ -46,6 +46,11 @@ export function toRoute(f: Finding): Route {
     const link = linkOf(i.id);
     branches.unshift({ doctorId: 'candidate', doctor: '', specialty: '', product: f.products[0] ?? i.name, ingredients: [i.name], link: link.verb, cause: CAUSE.has(link.type) });
   }
+  // A "Can he have this?" duplicate: the candidate product is not in the path, its ingredient is the hub.
+  const cand = f.products[0];
+  if (f.kind === 'duplicate' && cand && cand.toLowerCase() !== hubNode?.name.toLowerCase() && !branches.some((b) => b.product === cand)) {
+    branches.unshift({ doctorId: 'candidate', doctor: '', specialty: '', product: cand, ingredients: [], link: 'contains', cause: false });
+  }
   branches.sort((a, b) => Number(b.cause) - Number(a.cause) || Number(b.doctorId === 'candidate') - Number(a.doctorId === 'candidate'));
 
   const hub: Hub = hubNode

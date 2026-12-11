@@ -13,6 +13,7 @@ Attribution:
   Substrates, Inhibitors and Inducers (public domain, U.S. government work).
 - Product and brand data: RxNorm, U.S. National Library of Medicine, via the
   RxNav API (RxNorm terms used under the UMLS terms for RxNorm's public subset).
+  This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
 - Curated tables in data/curated/ cite their sources per row.
 
 Not medical advice.

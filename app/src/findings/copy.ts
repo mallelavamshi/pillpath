@@ -38,6 +38,7 @@ export function headline(f: Finding, r: Route): { big: string; small: string } {
     case 'stacked':
       return { big: `${prods.length} medicines add to ${r.hub.name.toLowerCase()}`, small: r.hub.detail };
     case 'duplicate':
+      if (prods.length === 1) return { big: `He already takes ${r.hub.name}`, small: `${prods[0]} contains ${r.hub.name}. It is easy to take a double dose.` };
       return { big: `${cap(r.hub.name)} in ${prods.length} products`, small: `${list(prods)} both contain ${r.hub.name}. It is easy to take a double dose.` };
   }
 }

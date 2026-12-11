@@ -90,6 +90,14 @@ def test_can_have_advil(db):
     assert any(r["kind"] == "direct" and {"apixaban", "ibuprofen"} <= names_on(r, "Ingredient") for r in rows)
 
 
+def test_can_have_something_he_already_takes_is_not_checked_against_itself(db):
+    for q in ["grapefruit juice", "advil pm"]:
+        for r in run(db, "can-have.cypher", q=q):
+            assert all(p.lower() != q for p in r["products"][1:]), (q, r["title"])
+    # A generic he already takes in a product is still worth saying.
+    assert any(r["kind"] == "duplicate" for r in run(db, "can-have.cypher", q="ibuprofen"))
+
+
 def test_search(db):
     rows = run(db, "search.cypher", q="tylenol")
     assert {"Tylenol", "Tylenol PM"} <= {r["name"] for r in rows}

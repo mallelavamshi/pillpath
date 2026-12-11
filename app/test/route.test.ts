@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toRoute } from '../src/findings/route';
+import { headline } from '../src/findings/copy';
 import type { Finding, PathView } from '../src/findings/types';
 
 let n = 0;
@@ -64,5 +65,26 @@ describe('toRoute', () => {
       rels: [rel(ibu, 'INTERACTS_WITH', apix, { level: 'Major' }), rel(eliquis, 'CONTAINS', apix), rel(rao, 'PRESCRIBED', eliquis)],
     }, ['Advil', 'Eliquis']));
     expect(r.branches.map((b) => [b.doctorId, b.product, b.ingredients])).toEqual([['candidate', 'Advil', ['ibuprofen']], ['rao', 'Eliquis', ['apixaban']]]);
+  });
+
+  it('can-have duplicate: the candidate product gets its own line', () => {
+    const self = node('Prescriber', { id: 'self', name: 'Store-bought', specialty: 'Self' });
+    const pm = node('Product', { name: 'Advil PM' });
+    const ibu = node('Ingredient', { name: 'ibuprofen' });
+    const r = toRoute(finding('duplicate', { nodes: [self, pm, ibu], rels: [rel(self, 'PRESCRIBED', pm), rel(pm, 'CONTAINS', ibu)] }, ['Advil', 'Advil PM']));
+    expect(r.hub.name).toBe('ibuprofen');
+    expect(r.branches.map((b) => [b.doctorId, b.product, b.link])).toEqual([['candidate', 'Advil', 'contains'], ['self', 'Advil PM', 'contains']]);
+  });
+
+  it('can-have duplicate of a generic he already takes: one line, plain words', () => {
+    const self = node('Prescriber', { id: 'self', name: 'Store-bought', specialty: 'Self' });
+    const pm = node('Product', { name: 'Advil PM' });
+    const ibu = node('Ingredient', { name: 'ibuprofen' });
+    const f = finding('duplicate', { nodes: [self, pm, ibu], rels: [rel(self, 'PRESCRIBED', pm), rel(pm, 'CONTAINS', ibu)] }, ['ibuprofen', 'Advil PM']);
+    const r = toRoute(f);
+    expect(r.branches.map((b) => b.product)).toEqual(['Advil PM']);
+    expect(headline(f, r)).toEqual({ big: 'He already takes ibuprofen', small: 'Advil PM contains ibuprofen. It is easy to take a double dose.' });
+    const advil = { ...f, products: ['Advil', 'Advil PM'] };
+    expect(headline(advil, toRoute(advil)).small).toBe('Advil and Advil PM both contain ibuprofen. It is easy to take a double dose.');
   });
 });

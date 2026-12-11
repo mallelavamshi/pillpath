@@ -140,6 +140,10 @@ python -m pytest pipeline/tests -q
 python bench/sqlite_vs_relate.py
 ```
 
+`test_build` rebuilds the store from scratch, so it needs the `relate` CLI from step 3, and on a fresh clone it first
+downloads the DDInter CSVs. The comparison writes its new timings into `docs/why-a-graph.md`, so git will show that
+file as changed.
+
 **5. Run the web app locally** (Node 20+):
 
 ```bash
@@ -176,10 +180,10 @@ cd android && ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.
 
 ### Data sources
 
-- **Interactions:** DDInter 2.0 (Xiong et al., *Nucleic Acids Research* 2025), CC BY-NC-SA 4.0. 1,971 drugs, 234,981 rated pairs.
+- **Interactions:** DDInter 2.0 (Xiong et al., *Nucleic Acids Research* 2025), CC BY-NC-SA 4.0. 1,971 drugs, 234,981 pairs (rated Major, Moderate, Minor or Unknown).
 - **Liver enzymes:** U.S. FDA, *Drug Development and Drug Interactions: Table of Substrates, Inhibitors and Inducers*.
 - **Shared risks:** FDA prescribing information (warnings and adverse reactions), curated in [`data/curated/effects.csv`](data/curated/effects.csv).
-- **Products and brands:** RxNorm, U.S. National Library of Medicine (RxNav API).
+- **Products and brands:** RxNorm, U.S. National Library of Medicine (RxNav API). This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
 - **Food rules not in DDInter** (tyramine, vitamin K, dietary calcium): FDA labels and NIH Office of Dietary Supplements, cited per row in [`data/curated/food_interactions.csv`](data/curated/food_interactions.csv).
 
 PillPath says "no known interaction" only for what its sources cover, never "safe".
