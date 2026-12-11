@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 // Runs Relate (WASM) off the main thread. The graph is the committed data/pillpath.rl, delivered to the browser as
-// graph.json (an export of the same store; relate-wasm 1.6.0 cannot open .rl bytes yet) and loaded into an
+// graph.json (written from the same database by the same build) and loaded into an
 // in-memory Relate database. In-memory on purpose: an OPFS store checkpoints the whole 235k-edge graph in the
 // background, which stalls queries for seconds. The caregiver's own edits are kept on the device by the page
 // (see edits.ts) and replayed after load.

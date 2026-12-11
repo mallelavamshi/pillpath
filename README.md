@@ -97,11 +97,13 @@ and the app draws exactly that path on screen (second screenshot above).
 | Browser | `@relate/relate-wasm` 1.6.0 runs Relate as WebAssembly in a Web Worker, in this tab |
 | Android | the same WebAssembly engine and graph, packed inside the APK; works in airplane mode |
 
-In the browser and the APK the graph is loaded into an in-memory Relate database from
-[`data/graph.json`](data/graph.json), an export of the same store written by the same build: `relate-wasm` 1.6.0
-cannot open `.rl` bytes yet. To be usable in about a second, it loads the patient's part of the graph first and
-streams the remaining 235,000 interactions in between queries. A caregiver's edits (adding or removing a medicine)
-are Cypher writes, kept in the browser's local storage and replayed on the next visit.
+In the browser and the APK, Relate runs in memory. The build that writes `data/pillpath.rl` also writes
+[`data/graph.json`](data/graph.json) from the same database, and the app loads it into Relate on the device. Every
+screen is then a Cypher query on it. In memory on purpose: Relate's durable browser store (OPFS) checkpoints the
+whole graph in the background, which pauses queries for seconds. To be usable in about a second, the app loads the
+patient's part of the graph first and streams the remaining 235,000 interactions in between queries. A caregiver's
+edits (adding or removing a medicine) are Cypher writes, kept in the browser's local storage and replayed on the
+next visit.
 
 **Why not SQLite?** [`bench/sqlite_vs_relate.py`](bench/sqlite_vs_relate.py) loads the same data into an indexed
 SQLite schema and asks both engines "which doctors need to talk": the same 7 doctor pairs come back, from 12 lines of
