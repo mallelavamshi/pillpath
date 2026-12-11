@@ -1,0 +1,6 @@
+node_modules/
+out/
+# recordings and stills are made by capture/; the music is Mixkit's (not redistributed here)
+public/clips/
+public/stills/
+public/music/
