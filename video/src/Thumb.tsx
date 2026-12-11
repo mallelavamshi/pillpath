@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {C, font, LINES} from './theme';
 
-const PATHS = [
+export const PATHS = [
 	'M-40 260 C 300 280, 520 520, 960 560 S 1500 840, 1980 900',
 	'M-40 980 C 260 940, 520 700, 960 600 S 1500 300, 1980 260',
 	'M240 -40 C 360 260, 720 420, 960 560 S 1300 900, 1380 1140',
@@ -12,7 +12,7 @@ const PATHS = [
 	'M1700 -40 C 1500 220, 1180 380, 960 570 S 560 940, 420 1140',
 ];
 
-const Phone: React.FC<{src: string; h: number; x: number; y: number; rot: number; z: number}> = ({src, h, x, y, rot, z}) => {
+export const Phone: React.FC<{src: string; h: number; x: number; y: number; rot: number; z: number}> = ({src, h, x, y, rot, z}) => {
 	const w = Math.round((h * 1080) / 2400);
 	const pad = Math.round(h * 0.016);
 	return (

@@ -20,7 +20,7 @@ with sync_playwright() as p:
     fr.evaluate("location.hash = '#/check'"); time.sleep(1.5)
     fr.click("text=St. John's wort"); time.sleep(4)
     page.evaluate("""(() => {
-      const a = document.querySelector('aside');
+      const a = [...document.querySelectorAll('aside')].find(x => x.querySelector('details'));
       const d = [...a.querySelectorAll('details')].find(x => /can he/i.test(x.textContent)) || a.querySelector('details');
       d.open = true;
       const h = [...a.querySelectorAll('*')].find(x => x.textContent.trim().startsWith('Relate, live in this tab') && x.children.length < 3);

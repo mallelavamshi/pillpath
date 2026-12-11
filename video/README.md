@@ -25,3 +25,9 @@ Font: Atkinson Hyperlegible Next (SIL Open Font License), as in the app.
 
 `npx remotion still src/index.ts ThumbDevpost` (1500x1000) and `ThumbYouTube` (1280x720), from three frames of the
 recordings saved in `public/thumb/`. Copies are in [`docs/submission/`](../docs/submission/).
+
+## Gallery images
+
+`GalleryToday`, `GalleryPath`, `GalleryDoctors`, `GalleryCanHe`, `GalleryMap` (Stills, 1500x1000) and `GalleryRelate`
+(render `--frame=199 --scale=0.78125`). Each puts a screen beside an excerpt of the query in `queries/` that draws it.
+The web image is a 3:2 crop of `public/stills/web-relate.png`. Copies are in [`docs/submission/gallery/`](../docs/submission/gallery/).

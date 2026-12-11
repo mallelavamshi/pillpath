@@ -177,7 +177,7 @@ const OUT = [
 	'  lopez,Dr. Maria Lopez,Primary care,patel,Dr. Ken Patel,Orthopedics,["Zoloft + Ultram"]',
 	'  kim,Dr. Daniel Kim,Urology,patel,Dr. Ken Patel,Orthopedics,["Ditropan XL + Ultram"]',
 ];
-const Terminal: React.FC = () => {
+export const Terminal: React.FC = () => {
 	const frame = useCurrentFrame();
 	const typed = Math.floor(interpolate(frame, [10, 60], [0, CMD.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 	return (
@@ -201,9 +201,7 @@ const Terminal: React.FC = () => {
 		</div>
 	);
 };
-const Relate: React.FC = () => (
-	<Ground>
-		<Terminal />
+export const RelateFacts: React.FC = () => (
 		<div style={{position: 'absolute', left: 110, top: 690, width: 1700, display: 'flex', gap: 80}}>
 			<Rise delay={90} style={{flex: 1.25}}>
 				<div style={{fontSize: 58, fontWeight: 760, letterSpacing: -1.2, lineHeight: 1.08}}>Relate, Neo4j's embedded graph database, runs inside the app.</div>
@@ -218,6 +216,11 @@ const Relate: React.FC = () => (
 				))}
 			</Rise>
 		</div>
+);
+const Relate: React.FC = () => (
+	<Ground>
+		<Terminal />
+		<RelateFacts />
 	</Ground>
 );
 

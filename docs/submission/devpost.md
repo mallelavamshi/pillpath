@@ -27,6 +27,19 @@ Type each tag and press Enter:
 Relate, Cypher, Neo4j, WebAssembly, TypeScript, React, Vite, Tailwind CSS, Capacitor, Android, Python, Web Workers,
 Service Worker, Cloudflare Workers, SQLite, Vitest, pytest, Remotion, DDInter, RxNorm, FDA, Claude Code
 
+## Image gallery
+
+Upload in this order from [`gallery/`](gallery/) (all 1500x1000, 3:2). Captions:
+
+1. `1-cover.png`: PillPath. Every medicine, every doctor, one picture.
+2. `2-every-warning-is-a-path.png`: Grapefruit juice slows CYP3A. The screen draws the path Relate returned.
+3. `3-today.png`: Ten things to raise with his doctors, from ten medicines, four doctors and the store shelf.
+4. `4-doctors.png`: Which doctors need to talk, and a one-page visit sheet for each.
+5. `5-can-he-take-this.png`: Can he take this? Answered on the phone, in airplane mode.
+6. `6-medicine-map.png`: His medicine map. Each doctor is a line; every chord is a known interaction.
+7. `7-relate-store.png`: The same Cypher on the committed store, data/pillpath.rl, with the Relate CLI.
+8. `8-web-version.png`: The web version, with the Cypher behind each screen shown live beside the phone.
+
 ## About the project
 
 ### Inspiration
