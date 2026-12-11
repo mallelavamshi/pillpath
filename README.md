@@ -113,8 +113,10 @@ edits (adding or removing a medicine) are Cypher writes, kept in the browser's l
 next visit.
 
 **Why not SQLite?** [`bench/sqlite_vs_relate.py`](bench/sqlite_vs_relate.py) loads the same data into an indexed
-SQLite schema and asks both engines "which doctors need to talk": the same 7 doctor pairs come back, from 12 lines of
-Cypher against 44 lines and 19 joins of SQL. Details in [docs/why-a-graph.md](docs/why-a-graph.md).
+SQLite schema and asks both engines "which doctors need to talk", and both return the same 7 doctor pairs. In Relate
+the query *is* the path the app draws on screen; in SQL it is 19 joins, a flipped copy of the interaction table and a
+union of two enzyme tables (12 lines of Cypher against 44 of SQL, or 340 tokens against 486 counted fairly). Details
+in [docs/why-a-graph.md](docs/why-a-graph.md).
 
 ## Setup and run
 

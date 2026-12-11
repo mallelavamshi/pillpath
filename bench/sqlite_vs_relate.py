@@ -191,6 +191,17 @@ Both return the same {stats['rows']} doctor pairs with the same issues (the scri
 
 Speed is not the argument: both are fast at this size, and a SQL expert could probably tune the SQLite plan. The argument is what the question looks like.
 
+Line count is not the argument either, and it flatters Cypher: each Cypher pattern sits on one long line. Counted by
+tokens, the Cypher is 340 and the SQL 486, about 30% shorter. A tighter SQL could also drop the four `prescriber`
+joins that only compare ids, which `prescribed.prescriber_id` already holds, leaving 15. What does not shrink is
+the shape of the question:
+
+- **The match is the explanation.** The path Relate returns is the route the app draws; in SQL the path is a row of
+  joined columns the app would have to rebuild.
+- **Direction and kind are written into the pattern.** "Interacts, either way" and "slows or speeds up" are one
+  pattern each in Cypher, and a flipped table copy and a two-table union in SQL.
+- **New kinds of things need no new joins** (below).
+
 The Cypher pattern reads like the route PillPath draws on screen:
 
 ```

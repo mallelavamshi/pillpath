@@ -102,8 +102,10 @@ It works in airplane mode, needs no account, and nothing about the patient leave
   lists, and Cypher writes for the caregiver's edits. Relate runs in four places: the CLI, Python, the browser
   (WebAssembly) and inside the Android app.
 - **Why a graph and not SQLite:** `bench/sqlite_vs_relate.py` loads the same data into an indexed SQLite schema and
-  asks both "which doctors need to talk". Both return the same 7 doctor pairs: 12 lines of Cypher on Relate against
-  44 lines and 19 joins of SQL. Write-up: `docs/why-a-graph.md`.
+  asks both "which doctors need to talk". Both return the same 7 doctor pairs. In Relate the query *is* the path the
+  app draws on screen; in SQL it is 19 joins, a flipped copy of the interaction table and a union of two enzyme
+  tables (12 lines of Cypher against 44 of SQL, or 340 tokens against 486 counted fairly). Write-up:
+  `docs/why-a-graph.md`.
 
 ### Challenges we ran into
 
