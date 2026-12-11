@@ -22,7 +22,10 @@ A caregiver's offline map of a senior's medicines. Relate finds every risky comb
 
 ## Built with
 
-relate, cypher, neo4j, webassembly, typescript, react, vite, tailwindcss, capacitor, android, python, cloudflare-workers, ddinter, rxnorm
+Type each tag and press Enter:
+
+Relate, Cypher, Neo4j, WebAssembly, TypeScript, React, Vite, Tailwind CSS, Capacitor, Android, Python, Web Workers,
+Service Worker, Cloudflare Workers, SQLite, Vitest, pytest, Remotion, DDInter, RxNorm, FDA, Claude Code
 
 ## About the project
 
