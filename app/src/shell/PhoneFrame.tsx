@@ -2,7 +2,7 @@
 // the same way the EverThere web build does. The app is loaded in a phone-sized iframe, so it sees a 390 x 844
 // viewport and lays out exactly as on a phone. A phone browser and the Android app are never framed.
 // ?frame=0 opens the full-width app.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { LogEntry } from '../relate/client';
 
 export const PHONE_W = 390;
@@ -22,6 +22,57 @@ export function shouldFrame(o: { native: boolean; isTop: boolean; width: number;
 /** Shrinks the phone (never grows it) so it fits the window's height with a margin. */
 export function phoneScale(windowHeight: number): number {
   return Math.min(1, (windowHeight - 64) / (PHONE_H + BEZEL * 2));
+}
+
+const LEFT_W = 400;
+const RIGHT_W = 340;
+const GAP = 48;
+
+/** Whether the guide fits on both sides of the phone (the phone shrinks on short windows, which frees width). */
+export function twoColumns(width: number, height: number): boolean {
+  const phone = (PHONE_W + BEZEL * 2) * phoneScale(height);
+  return width >= LEFT_W + RIGHT_W + GAP * 2 + 64 + 24 + phone;
+}
+
+/** True while part of a scrolled column is still hidden below (drives the "More below" hint). */
+export function moreBelow(el: { scrollTop: number; clientHeight: number; scrollHeight: number }): boolean {
+  return el.scrollTop + el.clientHeight < el.scrollHeight - 8;
+}
+
+/** A column beside the phone that scrolls on short screens, with a visible scrollbar and a "More below" hint. */
+function Column({ className, width, children }: { className: string; width: number; children: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setMore(moreBelow(el));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    for (const c of Array.from(el.children)) ro.observe(c);
+    el.addEventListener('scroll', update, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener('scroll', update);
+    };
+  }, []);
+  return (
+    <aside ref={ref} style={{ width }} className={`guide-scroll relative max-h-[100dvh] overflow-y-auto py-10 pr-3 [@media(max-height:780px)]:py-6 ${className}`}>
+      <div>{children}</div>
+      <div
+        className={`pointer-events-none sticky -bottom-10 -mt-14 flex h-14 items-end justify-center bg-gradient-to-b from-transparent to-[#EDF1F5] pb-1 transition-opacity ${more ? 'opacity-100' : 'opacity-0'}`}
+        aria-hidden
+      >
+        <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold shadow-lift">
+          More below
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </div>
+    </aside>
+  );
 }
 
 /** Faint transit lines in the doctors' colours, meeting behind the phone: the app's one picture, as wallpaper. */
@@ -59,9 +110,13 @@ function Point({ title, children }: { title: string; children: ReactNode }) {
 
 export function PhoneFrame() {
   const [scale, setScale] = useState(() => phoneScale(window.innerHeight));
+  const [two, setTwo] = useState(() => twoColumns(window.innerWidth, window.innerHeight));
   const [log, setLog] = useState<LogEntry[]>([]);
   useEffect(() => {
-    const onResize = () => setScale(phoneScale(window.innerHeight));
+    const onResize = () => {
+      setScale(phoneScale(window.innerHeight));
+      setTwo(twoColumns(window.innerWidth, window.innerHeight));
+    };
     // The app inside the phone reports every Cypher statement it runs (client.ts); same origin only.
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.data?.type !== 'pillpath-log') return;
@@ -80,103 +135,46 @@ export function PhoneFrame() {
   const recent = [...log].reverse().slice(0, 6);
 
   return (
-    <div className="relative flex min-h-[100dvh] items-center justify-center gap-16 overflow-hidden bg-[linear-gradient(160deg,#F6F8FA_0%,#E9EEF3_100%)] px-8 text-ink">
+    <div className="relative flex h-[100dvh] items-center justify-center gap-12 overflow-hidden bg-[linear-gradient(160deg,#F6F8FA_0%,#E9EEF3_100%)] px-8 text-ink">
       <Lines />
-      <aside className="no-scrollbar relative hidden max-h-[100dvh] max-w-[460px] overflow-y-auto py-10 min-[1000px]:block">
+      <Column className="hidden shrink-0 min-[1000px]:block" width={LEFT_W}>
         <div className="flex items-center gap-3">
-          <img src="./icon-192.png" alt="" className="h-14 w-14 rounded-[16px] shadow-lift" />
-          <span className="text-[40px] font-bold tracking-[-0.02em]">PillPath</span>
+          <img src="./icon-192.png" alt="" className="h-12 w-12 rounded-[14px] shadow-lift" />
+          <span className="text-[36px] font-bold tracking-[-0.02em]">PillPath</span>
         </div>
-        <p className="mt-4 text-[22px] font-bold leading-tight">Every medicine, every doctor, one picture.</p>
-        <p className="mt-2 text-[17px] leading-snug text-ink-soft">
-          Walter, 78, sees four specialists and buys his own sleep aids. No doctor sees the whole list. PillPath shows his
-          caregiver every risky combination as a path, and which doctors need to talk.
+        <p className="mt-3 text-[21px] font-bold leading-tight">Every medicine, every doctor, one picture.</p>
+        <p className="mt-1.5 text-[16px] leading-snug text-ink-soft [@media(max-height:780px)]:hidden">
+          Walter, 78, has four doctors and a store shelf. PillPath shows his caregiver every risky combination as a path,
+          and which doctors need to talk.
         </p>
 
-        <div className="mt-6 rounded-[22px] bg-ink p-5 text-white shadow-float">
-          <p className="text-[17px] font-bold leading-snug">This is the web version of the PillPath Android app.</p>
-          <p className="mt-1 text-[15px] leading-snug text-white/75">
-            The same app, code and medicine graph, running here in a phone frame. Install the APK to run it on an Android phone.
-          </p>
-          <a href={APK} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-white px-4 py-2 text-[15px] font-bold text-ink">
+        <div className="mt-5 rounded-[20px] bg-ink p-4 text-white shadow-float">
+          <p className="text-[16px] font-bold leading-snug">This is the web version of the PillPath Android app.</p>
+          <p className="mt-1 text-[14px] leading-snug text-white/75">Same app, code and medicine graph. The APK runs it on an Android phone.</p>
+          <a href={APK} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-[14px] font-bold text-ink">
             Download the Android APK
           </a>
         </div>
 
-        <ul className="mt-6 space-y-3.5 text-[15px] leading-snug">
+        <ul className="mt-5 space-y-2.5 text-[15px] leading-snug">
           <Point title="Relate runs inside this page.">
-            Neo4j's embedded graph database, compiled to WebAssembly, holds the whole medicine graph in this tab: 1,975
-            ingredients, 234,996 interactions, 3,847 products, foods and drinks. Every screen is a Cypher query against it.
+            Neo4j's embedded graph database, as WebAssembly, holds the whole medicine graph in this tab. Every screen is a Cypher query.
+          </Point>
+          <Point title="Relate is inside the Android app too.">Same engine and graph in the APK. It works in airplane mode.</Point>
+          <Point title="No AI model, no server, no API keys.">
+            Answers are graph paths over published data (DDInter 2.0, U.S. FDA, RxNorm). Nothing about him is sent anywhere.
           </Point>
           <Point title="Why not SQLite?">
-            Relate is embedded like SQLite (one file, no server), but every risk here is a path it can return and the app
-            can draw. Same question, same answer: 12 lines of Cypher against 44 lines and 19 joins of SQL.{' '}
+            Same answer from both: 12 lines of Cypher, or 44 lines and 19 joins of SQL.{' '}
             <a className="font-semibold text-ink underline underline-offset-2" href={`${REPO}/blob/main/docs/why-a-graph.md`} target="_blank" rel="noreferrer">
               See both
             </a>
           </Point>
-          <Point title="No AI model, no server, no API keys.">
-            Answers are graph paths over published data (DDInter 2.0, U.S. FDA, RxNorm), not text from an LLM. Nothing about
-            the patient is sent anywhere.
-          </Point>
-          <Point title="Relate is inside the Android app too.">
-            The APK carries the same Relate engine and graph. Turn on airplane mode and every screen still works.
-          </Point>
-          <Point title="This page works offline as well.">
-            After one visit it opens with Wi-Fi off, and your browser can add it to the home screen.
-          </Point>
+          <Point title="This page works offline too.">After one visit it opens with Wi-Fi off.</Point>
         </ul>
 
-        <p className="mt-6 text-[15px] font-bold">Try it</p>
-        <ol className="mt-1.5 space-y-1 text-[15px] leading-snug">
-          <li>
-            <b>1.</b> On <b>Today</b>, open a finding to see its path.
-          </li>
-          <li>
-            <b>2.</b> In <b>Can he?</b>, try <b>tequila</b>, <b>grapefruit</b> or any brand name.
-          </li>
-          <li>
-            <b>3.</b> In <b>Medicines</b>, remove <b>Advil PM</b> and watch Today change.
-          </li>
-          <li>
-            <b>4.</b> In <b>Doctors</b>, open <b>Dr. Rao</b>'s visit sheet.
-          </li>
-        </ol>
-
-        <div className="mt-6 rounded-[20px] bg-white/85 p-4 shadow-lift backdrop-blur">
-          <p className="text-[15px] font-bold">Relate, live in this tab</p>
-          <p className="text-[13px] text-ink-soft">The Cypher behind each screen. Click one to read it.</p>
-          {recent.length ? (
-            <ul className="mt-2 space-y-1 text-[13px]">
-              {recent.map((e) => (
-                <li key={e.seq}>
-                  <details>
-                    <summary className="flex cursor-pointer list-none justify-between gap-3">
-                      <span className="truncate font-semibold">{e.label}</span>
-                      <span className="shrink-0 tabular-nums text-ink-soft">
-                        {e.rows} {e.rows === 1 ? 'row' : 'rows'}, {e.ms} ms
-                      </span>
-                    </summary>
-                    <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded-lg bg-ink p-2.5 text-[11.5px] leading-relaxed text-[#E8EEF5]">{e.cypher.trim()}</pre>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-1 text-[13px] text-ink-soft">Queries appear here as you use the app.</p>
-          )}
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
-          <a className="underline decoration-2 underline-offset-4" href={REPO} target="_blank" rel="noreferrer">
-            Source, data and Relate store
-          </a>
-          <a className="underline decoration-2 underline-offset-4" href="./?frame=0">
-            Full-width view
-          </a>
-        </div>
-        <p className="mt-4 text-[13px] text-ink-soft">Not medical advice. Data: DDInter 2.0 (CC BY-NC-SA 4.0), U.S. FDA, RxNorm.</p>
-      </aside>
+        {!two && <Extras recent={recent} />}
+      </Column>
 
       <div style={{ width: outerW * scale, height: outerH * scale }} className="relative shrink-0">
         <div
@@ -186,6 +184,69 @@ export function PhoneFrame() {
           <iframe title="PillPath app" src={src} className="block rounded-[44px] border-0 bg-ground" style={{ width: `${PHONE_W}px`, height: `${PHONE_H}px` }} />
         </div>
       </div>
+
+      {two && (
+        <Column className="shrink-0" width={RIGHT_W}>
+          <Extras recent={recent} first />
+        </Column>
+      )}
     </div>
+  );
+}
+
+/** Try-it steps, the live Relate log and the links: right of the phone on wide screens, under the points otherwise. */
+function Extras({ recent, first = false }: { recent: LogEntry[]; first?: boolean }) {
+  return (
+    <>
+      <p className={`${first ? '' : 'mt-6 '}text-[15px] font-bold`}>Try it</p>
+      <ol className="mt-1.5 space-y-1 text-[15px] leading-snug">
+        <li>
+          <b>1.</b> On <b>Today</b>, open a finding to see its path.
+        </li>
+        <li>
+          <b>2.</b> In <b>Can he?</b>, try <b>tequila</b>, <b>grapefruit</b> or any brand name.
+        </li>
+        <li>
+          <b>3.</b> In <b>Medicines</b>, remove <b>Advil PM</b> and watch Today change.
+        </li>
+        <li>
+          <b>4.</b> In <b>Doctors</b>, open <b>Dr. Rao</b>'s visit sheet.
+        </li>
+      </ol>
+
+      <div className="mt-6 rounded-[20px] bg-white/85 p-4 shadow-lift backdrop-blur">
+        <p className="text-[15px] font-bold">Relate, live in this tab</p>
+        <p className="text-[13px] text-ink-soft">The Cypher behind each screen. Click one to read it.</p>
+        {recent.length ? (
+          <ul className="mt-2 space-y-1 text-[13px]">
+            {recent.map((e) => (
+              <li key={e.seq}>
+                <details>
+                  <summary className="flex cursor-pointer list-none justify-between gap-3">
+                    <span className="truncate font-semibold">{e.label}</span>
+                    <span className="shrink-0 tabular-nums text-ink-soft">
+                      {e.rows} {e.rows === 1 ? 'row' : 'rows'}, {e.ms} ms
+                    </span>
+                  </summary>
+                  <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded-lg bg-ink p-2.5 text-[11.5px] leading-relaxed text-[#E8EEF5]">{e.cypher.trim()}</pre>
+                </details>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-1 text-[13px] text-ink-soft">Queries appear here as you use the app.</p>
+        )}
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
+        <a className="underline decoration-2 underline-offset-4" href={REPO} target="_blank" rel="noreferrer">
+          Source, data and Relate store
+        </a>
+        <a className="underline decoration-2 underline-offset-4" href="./?frame=0">
+          Full-width view
+        </a>
+      </div>
+      <p className="mt-4 text-[13px] text-ink-soft">Not medical advice. Data: DDInter 2.0 (CC BY-NC-SA 4.0), U.S. FDA, RxNorm.</p>
+    </>
   );
 }
