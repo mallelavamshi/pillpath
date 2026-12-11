@@ -154,7 +154,7 @@ export function PhoneFrame() {
                     <summary className="flex cursor-pointer list-none justify-between gap-3">
                       <span className="truncate font-semibold">{e.label}</span>
                       <span className="shrink-0 tabular-nums text-ink-soft">
-                        {e.rows} rows, {e.ms} ms
+                        {e.rows} {e.rows === 1 ? 'row' : 'rows'}, {e.ms} ms
                       </span>
                     </summary>
                     <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded-lg bg-ink p-2.5 text-[11.5px] leading-relaxed text-[#E8EEF5]">{e.cypher.trim()}</pre>
