@@ -165,7 +165,7 @@ export function PhoneFrame() {
             Answers are graph paths over published data (DDInter 2.0, U.S. FDA, RxNorm). Nothing about him is sent anywhere.
           </Point>
           <Point title="Why not SQLite?">
-            Same answer from both: 12 lines of Cypher, or 44 lines and 19 joins of SQL.{' '}
+            Same answer from both, but in Relate the query is the path drawn here. In SQL it is 19 joins, a flipped table and a union.{' '}
             <a className="font-semibold text-ink underline underline-offset-2" href={`${REPO}/blob/main/docs/why-a-graph.md`} target="_blank" rel="noreferrer">
               See both
             </a>
