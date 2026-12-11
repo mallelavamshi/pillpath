@@ -105,8 +105,8 @@ export function PhoneFrame() {
 
         <ul className="mt-6 space-y-3.5 text-[15px] leading-snug">
           <Point title="Relate runs inside this page.">
-            Neo4j's embedded graph database, compiled to WebAssembly, holds the whole medicine graph in this tab: 1,971
-            ingredients, 234,981 interactions, 3,847 products, foods and drinks. Every screen is a Cypher query against it.
+            Neo4j's embedded graph database, compiled to WebAssembly, holds the whole medicine graph in this tab: 1,975
+            ingredients, 234,996 interactions, 3,847 products, foods and drinks. Every screen is a Cypher query against it.
           </Point>
           <Point title="Why not SQLite?">
             Relate is embedded like SQLite (one file, no server), but every risk here is a path it can return and the app
